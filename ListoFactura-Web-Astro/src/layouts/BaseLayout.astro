@@ -3,8 +3,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyDownload from '../components/StickyDownload.astro';
 import { SITE } from '../config/site';
-interface Props { title: string; description: string; canonical: string; emphasized?: boolean; home?: boolean }
-const { title, description, canonical, emphasized = true, home = false } = Astro.props;
+interface Props { title: string; description: string; canonical: string; emphasized?: boolean; home?: boolean; noindex?: boolean }
+const { title, description, canonical, emphasized = true, home = false, noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -13,6 +13,7 @@ const { title, description, canonical, emphasized = true, home = false } = Astro
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex, follow" />}
   <link rel="canonical" href={new URL(canonical, SITE.url).href} />
   <slot name="head" />
   <link rel="preload" href="/assets/css/styles.css" as="style" />
