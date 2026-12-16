@@ -1,53 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
 ---
-<BaseLayout title={"Programa de facturación para autónomos y pequeñas empresas | ListoFactura"} description={"Programa de facturación gratis, sencillo y privado para crear facturas, gestionar clientes y empresas, generar PDF y trabajar con tus datos en local."} canonical={"https://codificatec.es/programa-facturacion/"} emphasized={true}>
-  <Fragment slot="head">
-<meta name="author" content="Codificatec">
-  <meta name="robots" content="index, follow">
-
-  
-
-  <!-- Open Graph -->
-  <meta
-    property="og:title"
-    content="Programa de facturación para autónomos y pequeñas empresas | ListoFactura">
-
-  <meta
-    property="og:description"
-    content="Programa de facturación gratis, sencillo y privado para crear facturas, gestionar clientes y empresas y trabajar con tus datos en local.">
-
-  <meta property="og:type" content="website">
-
-  <meta
-    property="og:url"
-    content="https://codificatec.es/programa-facturacion/">
-
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:site_name" content="ListoFactura">
-
-  <meta
-    property="og:image"
-    content="https://codificatec.es/assets/img/logo-codificatec.png">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-
-  <meta
-    name="twitter:title"
-    content="Programa de facturación para autónomos y pequeñas empresas | ListoFactura">
-
-  <meta
-    name="twitter:description"
-    content="Programa de facturación gratis, sencillo y privado para crear facturas y trabajar con tus datos en local.">
-
-  <meta
-    name="twitter:image"
-    content="https://codificatec.es/assets/img/logo-codificatec.png">
-
-  <!-- Estilos -->
-  </Fragment>
+<BaseLayout
+  title={"Programa de facturación para autónomos y pequeñas empresas | ListoFactura"}
+  description={"Programa de facturación gratis, sencillo y privado para crear facturas, gestionar clientes y empresas, generar PDF y trabajar con tus datos en local."}
+  canonical={"https://codificatec.es/listofactura/programa-facturacion/"}
+  emphasized={true}
+  socialDescription="Programa de facturación gratis, sencillo y privado para crear facturas, gestionar clientes y empresas y trabajar con tus datos en local."
+  twitterDescription="Programa de facturación gratis, sencillo y privado para crear facturas y trabajar con tus datos en local."
+>
 <main>
 
     <!-- HERO -->
@@ -81,7 +43,7 @@ import { SITE } from '../config/site';
 
           <a
             class="btn btn-secondary"
-            href="/funcionalidades/">
+            href="/listofactura/funcionalidades/">
             Ver funcionalidades
           </a>
 
@@ -231,19 +193,19 @@ import { SITE } from '../config/site';
 
         <div class="related-links">
 
-          <a href="/autonomos/">
+          <a href="/listofactura/autonomos/">
             Para autónomos
           </a>
 
-          <a href="/verifactu/">
+          <a href="/listofactura/verifactu/">
             VERI*FACTU
           </a>
 
-          <a href="/precios/">
+          <a href="/listofactura/precios/">
             Precios
           </a>
 
-          <a href="/descargar/">
+          <a href="/listofactura/descargar/">
             Descargar
           </a>
 

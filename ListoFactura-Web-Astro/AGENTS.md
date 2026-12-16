@@ -1,7 +1,11 @@
 
 # Project
 
-ListoFactura promotional website: https://codificatec.es/
+Codificatec corporate website: https://codificatec.es/
+
+- Corporate homepage at `/` and sections at `/servicios/`, `/productos/`, `/sobre-nosotros/` and `/contacto/`.
+- ListoFactura and its product pages live under `/listofactura/`, with their own navigation and existing design.
+- Legal pages remain at `/avisos-legales/` and `/terminos/`.
 
 - Astro + TypeScript + native CSS.
 - Static site deployed on an Ubuntu VPS using Nginx.
@@ -63,10 +67,11 @@ Do not generate detailed implementation plans unless requested.
 
 ## SEO
 
-- Preserve existing URLs and trailing slashes.
+- Preserve corporate and product URLs and trailing slashes. Keep permanent redirects from former ListoFactura routes in `deploy/nginx-redirects.conf.example`.
 - Preserve canonical URLs, titles, and meta descriptions unless requested.
 - Use https://codificatec.es/ as the canonical domain.
 - Keep sitemap.xml consistent with indexable pages.
+- Keep provisional pages out of the index and sitemap using the shared policy in `src/config/site.ts`.
 - Exclude /avisos-legales/ and /terminos/ from the sitemap.
 - Legal pages must use `noindex, follow`.
 - Keep legal pages accessible to users and crawlers.

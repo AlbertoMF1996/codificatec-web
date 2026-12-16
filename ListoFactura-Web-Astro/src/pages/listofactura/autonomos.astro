@@ -1,58 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
 ---
-<BaseLayout title={"Programa de facturación gratis para autónomos | ListoFactura"} description={"Programa de facturación gratis para autónomos. ListoFactura permite crear facturas, gestionar clientes, trabajar con datos únicamente en local y utilizar funciones VERI*FACTU."} canonical={"https://codificatec.es/autonomos/"} emphasized={true}>
-  <Fragment slot="head">
-<meta name="author" content="Codificatec">
-  <meta name="robots" content="index, follow">
-
-  
-
-  <!-- Open Graph -->
-  <meta
-    property="og:title"
-    content="Programa de facturación gratis para autónomos | ListoFactura">
-
-  <meta
-    property="og:description"
-    content="Facturación sencilla para autónomos, gratis, con datos únicamente en local y preparada para VERI*FACTU.">
-
-  <meta property="og:type" content="website">
-
-  <meta
-    property="og:url"
-    content="https://codificatec.es/autonomos/">
-
-  <meta property="og:locale" content="es_ES">
-
-  <meta
-    property="og:site_name"
-    content="ListoFactura">
-
-  <meta
-    property="og:image"
-    content="https://codificatec.es/assets/img/logo-codificatec.png">
-
-  <!-- Twitter / X -->
-  <meta
-    name="twitter:card"
-    content="summary_large_image">
-
-  <meta
-    name="twitter:title"
-    content="Programa de facturación gratis para autónomos | ListoFactura">
-
-  <meta
-    name="twitter:description"
-    content="Programa de facturación sencillo, gratis y privado para autónomos, con datos únicamente en local y funciones VERI*FACTU.">
-
-  <meta
-    name="twitter:image"
-    content="https://codificatec.es/assets/img/logo-codificatec.png">
-
-  <!-- Estilos -->
-  </Fragment>
+<BaseLayout
+  title={"Programa de facturación gratis para autónomos | ListoFactura"}
+  description={"Programa de facturación gratis para autónomos. ListoFactura permite crear facturas, gestionar clientes, trabajar con datos únicamente en local y utilizar funciones VERI*FACTU."}
+  canonical={"https://codificatec.es/listofactura/autonomos/"}
+  emphasized={true}
+  socialDescription="Facturación sencilla para autónomos, gratis, con datos únicamente en local y preparada para VERI*FACTU."
+  twitterDescription="Programa de facturación sencillo, gratis y privado para autónomos, con datos únicamente en local y funciones VERI*FACTU."
+>
 <main>
 
     <!-- HERO -->
@@ -86,7 +43,7 @@ import { SITE } from '../config/site';
 
           <a
             class="btn btn-secondary"
-            href="/programa-facturacion/">
+            href="/listofactura/programa-facturacion/">
             Ver el programa
           </a>
 
@@ -244,7 +201,7 @@ import { SITE } from '../config/site';
 
           <a
             class="text-link"
-            href="/verifactu/">
+            href="/listofactura/verifactu/">
             Ver cómo funciona VERI*FACTU en <strong>ListoFactura</strong> →
           </a>
 
@@ -301,19 +258,19 @@ import { SITE } from '../config/site';
 
         <div class="related-links">
 
-          <a href="/verifactu/">
+          <a href="/listofactura/verifactu/">
             VERI*FACTU
           </a>
 
-          <a href="/programa-facturacion/">
+          <a href="/listofactura/programa-facturacion/">
             Programa de facturación
           </a>
 
-          <a href="/precios/">
+          <a href="/listofactura/precios/">
             Precios
           </a>
 
-          <a href="/descargar/">
+          <a href="/listofactura/descargar/">
             Descargar gratis
           </a>
 

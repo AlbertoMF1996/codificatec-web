@@ -3,10 +3,26 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyDownload from '../components/StickyDownload.astro';
 import { SITE, isIndexablePath } from '../config/site';
-interface Props { title: string; description: string; canonical: string; emphasized?: boolean; home?: boolean; socialTitle?: string; socialDescription?: string; socialImage?: string }
-const { title, description, canonical, emphasized = true, home = false, socialTitle = title, socialDescription = description, socialImage = `${SITE.url}/assets/img/logo-codificatec.png` } = Astro.props;
-const canonicalUrl = new URL(canonical, SITE.url).href;
-const currentPath = new URL(canonicalUrl).pathname;
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  emphasized?: boolean;
+  home?: boolean;
+  siteName?: string;
+  socialTitle?: string;
+  socialDescription?: string;
+  socialImage?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
+}
+const {
+  title, description, canonical, emphasized = true, home = false,
+  siteName = SITE.name, socialTitle = title, socialDescription = description,
+  socialImage = `${SITE.url}/assets/img/logo-codificatec.png`,
+  twitterTitle = socialTitle, twitterDescription = socialDescription,
+} = Astro.props;
+const canonicalUrl = new URL(canonical, SITE.url);
 ---
 <!doctype html>
 <html lang="es">
@@ -15,18 +31,19 @@ const currentPath = new URL(canonicalUrl).pathname;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content={isIndexablePath(currentPath) ? 'index, follow' : 'noindex, follow'} />
-  <link rel="canonical" href={canonicalUrl} />
+  <meta name="author" content="Codificatec" />
+  <meta name="robots" content={isIndexablePath(canonicalUrl.pathname) ? 'index, follow' : 'noindex, follow'} />
+  <link rel="canonical" href={canonicalUrl.href} />
   <meta property="og:title" content={socialTitle} />
   <meta property="og:description" content={socialDescription} />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:url" content={canonicalUrl.href} />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:site_name" content={siteName} />
   <meta property="og:image" content={socialImage} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={socialTitle} />
-  <meta name="twitter:description" content={socialDescription} />
+  <meta name="twitter:title" content={twitterTitle} />
+  <meta name="twitter:description" content={twitterDescription} />
   <meta name="twitter:image" content={socialImage} />
   <slot name="head" />
   <link rel="preload" href="/assets/css/styles.css" as="style" />
@@ -34,9 +51,9 @@ const currentPath = new URL(canonicalUrl).pathname;
   <link rel="icon" href="/assets/img/logo-codificatec.png" />
 </head>
 <body>
-  <Header emphasized={emphasized} />
+  <slot name="header"><Header emphasized={emphasized} /></slot>
   <slot />
-  <Footer emphasized={emphasized} description={home ? 'Facturación sencilla, gratuita y privada, con tus datos únicamente en local.' : undefined} />
+  <slot name="footer"><Footer emphasized={emphasized} description={home ? 'Facturación sencilla, gratuita y privada, con tus datos únicamente en local.' : undefined} /></slot>
   {home && <StickyDownload />}
   <script is:inline src="/assets/js/main.js" defer></script>
 </body>

@@ -4,9 +4,12 @@ export const SITE = {
   downloadUrl: "https://github.com/AlbertoMF1996/FacturasApp_releases/releases/latest/download/FacturaApp-win-Setup.exe",
 } as const;
 
-export const SEO = {
-  excludedFromIndex: ['avisos-legales', 'terminos'],
-} as const;
+const excludedFromIndex = new Set([
+  '/avisos-legales/',
+  '/terminos/',
+  '/listofactura/guias/',
+  '/contacto/',
+]);
 
 export const isIndexablePath = (path: string) =>
-  !SEO.excludedFromIndex.includes(path.replace(/^\//, '').replace(/\/$/, ''));
+  !excludedFromIndex.has(path);

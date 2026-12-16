@@ -1,0 +1,30 @@
+---
+import CorporateLayout from '../layouts/CorporateLayout.astro';
+
+const services = [
+  ['Desarrollo de software a medida', 'Creamos herramientas adaptadas a tus flujos de trabajo, reglas de negocio y necesidades de gestión.'],
+  ['Consultoría informática', 'Revisamos tu situación técnica y te ayudamos a priorizar mejoras, elegir herramientas y planificar cambios.'],
+  ['Aplicaciones de escritorio y web', 'Desarrollamos aplicaciones locales o accesibles desde el navegador según el entorno en el que se van a usar.'],
+  ['Automatización de procesos', 'Identificamos pasos repetitivos que se pueden automatizar, como preparar informes, importar datos o generar documentos.'],
+  ['Digitalización empresarial', 'Convertimos procesos manuales en flujos digitales para que la información pueda consultarse y mantenerse al día.'],
+  ['Integraciones entre sistemas', 'Conectamos aplicaciones y fuentes de datos mediante API o intercambio de archivos para reducir la introducción manual de información.'],
+];
+---
+<CorporateLayout
+  title="Servicios informáticos | Codificatec"
+  description="Desarrollo a medida, consultoría informática, aplicaciones web y de escritorio, automatización, digitalización e integración de sistemas."
+  canonical="/servicios/"
+>
+  <section class="page-hero section">
+    <div class="container">
+      <h1>Servicios informáticos</h1>
+      <p class="hero-text">Diseñamos soluciones en función del proceso que quieres mejorar y de las herramientas que ya utiliza tu empresa.</p>
+      <div class="corporate-grid">
+        {services.map(([title, description]) => (
+          <article class="corporate-card"><h2>{title}</h2><p>{description}</p></article>
+        ))}
+      </div>
+      <div class="hero-actions"><a class="btn btn-primary" href="/contacto/">Contacto comercial</a></div>
+    </div>
+  </section>
+</CorporateLayout>

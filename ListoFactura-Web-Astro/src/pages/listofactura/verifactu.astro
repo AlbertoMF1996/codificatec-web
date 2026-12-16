@@ -1,43 +1,16 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
-import VerifactuCarousel from '../components/VerifactuCarousel.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+import VerifactuCarousel from '../../components/VerifactuCarousel.astro';
 ---
-<BaseLayout title={"Programa VERI*FACTU gratis | ListoFactura"} description={"Programa VERI*FACTU gratis para todos, especialmente útil para autónomos y pequeñas empresas. ListoFactura permite facturar en local y trabajar con registros, trazabilidad y comunicaciones VERI*FACTU."} canonical={"https://codificatec.es/verifactu/"} emphasized={true}>
-  <Fragment slot="head">
-<meta name="author" content="Codificatec">
-  <meta name="robots" content="index, follow">
-
-  
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Programa VERI*FACTU gratis | ListoFactura">
-
-  <meta property="og:description"
-    content="Facturación sencilla, privada y en local con funcionalidades preparadas para VERI*FACTU. Gratis para todos y especialmente útil para autónomos y pequeñas empresas.">
-
-  <meta property="og:type" content="website">
-
-  <meta property="og:url" content="https://codificatec.es/verifactu/">
-
-  <meta property="og:locale" content="es_ES">
-
-  <meta property="og:site_name" content="ListoFactura">
-
-  <meta property="og:image" content="https://codificatec.es/assets/img/logo-codificatec.png">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-
-  <meta name="twitter:title" content="Programa VERI*FACTU gratis | ListoFactura">
-
-  <meta name="twitter:description"
-    content="Programa VERI*FACTU gratis para todos, especialmente útil para autónomos y pequeñas empresas.">
-
-  <meta name="twitter:image" content="https://codificatec.es/assets/img/logo-codificatec.png">
-
-  <!-- Estilos -->
-  </Fragment>
+<BaseLayout
+  title={"Programa VERI*FACTU gratis | ListoFactura"}
+  description={"Programa VERI*FACTU gratis para todos, especialmente útil para autónomos y pequeñas empresas. ListoFactura permite facturar en local y trabajar con registros, trazabilidad y comunicaciones VERI*FACTU."}
+  canonical={"https://codificatec.es/listofactura/verifactu/"}
+  emphasized={true}
+  socialDescription="Facturación sencilla, privada y en local con funcionalidades preparadas para VERI*FACTU. Gratis para todos y especialmente útil para autónomos y pequeñas empresas."
+  twitterDescription="Programa VERI*FACTU gratis para todos, especialmente útil para autónomos y pequeñas empresas."
+>
 <main>
 
     <!-- HERO -->
@@ -69,7 +42,7 @@ import VerifactuCarousel from '../components/VerifactuCarousel.astro';
             Descargar gratis
           </a>
 
-          <a class="btn btn-secondary" href="/programa-facturacion/">
+          <a class="btn btn-secondary" href="/listofactura/programa-facturacion/">
             Ver el programa
           </a>
 
@@ -288,19 +261,19 @@ import VerifactuCarousel from '../components/VerifactuCarousel.astro';
 
         <div class="related-links">
 
-          <a href="/autonomos/">
+          <a href="/listofactura/autonomos/">
             Programa para autónomos
           </a>
 
-          <a href="/programa-facturacion/">
+          <a href="/listofactura/programa-facturacion/">
             Programa de facturación
           </a>
 
-          <a href="/precios/">
+          <a href="/listofactura/precios/">
             Precio de ListoFactura
           </a>
 
-          <a href="/descargar/">
+          <a href="/listofactura/descargar/">
             Descargar gratis
           </a>
 

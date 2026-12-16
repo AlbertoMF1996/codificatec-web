@@ -1,42 +1,15 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
 ---
-<BaseLayout title={"Precio de ListoFactura | Gratis y sin suscripción"} description={"ListoFactura es un programa de facturación gratis y sin cuotas mensuales. Algunas funciones premium opcionales podrán adquirirse mediante un único pago."} canonical={"https://codificatec.es/precios/"} emphasized={true}>
-  <Fragment slot="head">
-<meta name="author" content="Codificatec">
-  <meta name="robots" content="index, follow">
-
-  
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Precio de ListoFactura | Gratis y sin suscripción">
-
-  <meta property="og:description"
-    content="ListoFactura es gratis y no requiere suscripción. Algunas funciones premium opcionales podrán adquirirse mediante un único pago.">
-
-  <meta property="og:type" content="website">
-
-  <meta property="og:url" content="https://codificatec.es/precios/">
-
-  <meta property="og:locale" content="es_ES">
-
-  <meta property="og:site_name" content="ListoFactura">
-
-  <meta property="og:image" content="https://codificatec.es/assets/img/logo-codificatec.png">
-
-  <!-- Twitter / X -->
-  <meta name="twitter:card" content="summary_large_image">
-
-  <meta name="twitter:title" content="Precio de ListoFactura | Gratis y sin suscripción">
-
-  <meta name="twitter:description"
-    content="ListoFactura es gratis y no requiere suscripción. Las funciones premium opcionales serán de pago único.">
-
-  <meta name="twitter:image" content="https://codificatec.es/assets/img/logo-codificatec.png">
-
-  <!-- Estilos -->
-  </Fragment>
+<BaseLayout
+  title={"Precio de ListoFactura | Gratis y sin suscripción"}
+  description={"ListoFactura es un programa de facturación gratis y sin cuotas mensuales. Algunas funciones premium opcionales podrán adquirirse mediante un único pago."}
+  canonical={"https://codificatec.es/listofactura/precios/"}
+  emphasized={true}
+  socialDescription="ListoFactura es gratis y no requiere suscripción. Algunas funciones premium opcionales podrán adquirirse mediante un único pago."
+  twitterDescription="ListoFactura es gratis y no requiere suscripción. Las funciones premium opcionales serán de pago único."
+>
 <main>
 
     <!-- =====================================================
@@ -71,7 +44,7 @@ import { SITE } from '../config/site';
               Descargar gratis
             </a>
 
-            <a class="btn btn-secondary" href="/funcionalidades/">
+            <a class="btn btn-secondary" href="/listofactura/funcionalidades/">
               Ver qué incluye
             </a>
 

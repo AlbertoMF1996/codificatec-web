@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+---
+<BaseLayout title={"Descargar ListoFactura para Windows | Gratis"} description={"Descarga ListoFactura para Windows. Programa de facturación gratuito para autónomos y pequeñas empresas."} canonical={"https://codificatec.es/listofactura/descargar/"} emphasized={false}>
+<main>
+  <section class="page-hero section">
+    <div class="container narrow-page">
+      <span class="eyebrow">Descargar</span>
+      <h1>ListoFactura para Windows.</h1>
+      <p class="hero-text">Descarga la versión actual y empieza a trabajar con tus facturas, clientes y empresas desde tu propio equipo.</p>
+      <div class="download-box">
+        <div>
+          <strong>Windows</strong>
+          <span>Aplicación de escritorio · Gratis</span>
+        </div>
+        <a class="btn btn-primary" href={SITE.downloadUrl} download>Descargar para Windows</a>
+      </div>
+      <p class="download-note">La descarga se sirve actualmente desde el repositorio oficial de versiones de ListoFactura.</p>
+    </div>
+  </section>
+</main>
+</BaseLayout>

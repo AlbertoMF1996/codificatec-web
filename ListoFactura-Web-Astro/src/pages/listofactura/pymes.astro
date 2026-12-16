@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config/site';
+---
+<BaseLayout title={"Programa de facturación para pequeñas empresas | ListoFactura"} description={"Software de facturación para pequeñas empresas con gestión de clientes, empresas, tarifas, numeraciones y facturas."} canonical={"https://codificatec.es/listofactura/pymes/"} emphasized={false}>
+<main>
+  <section class="page-hero section">
+    <div class="container narrow-page">
+      <span class="eyebrow">Pequeñas empresas</span>
+      <h1>Menos gestión alrededor de cada factura.</h1>
+      <p class="hero-text">ListoFactura ayuda a pequeñas empresas a organizar su facturación sin añadir una plataforma pesada al trabajo diario.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={SITE.downloadUrl} download>Descargar gratis</a>
+        <a class="btn btn-secondary" href="/listofactura/funcionalidades/">Ver funcionalidades</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compact-section">
+    <div class="container narrow-page">
+      <ul class="benefit-list">
+        <li>Gestión de empresas y clientes.</li>
+<li>Numeraciones de factura.</li>
+<li>Tarifas y categorías.</li>
+<li>Importación de información.</li>
+<li>Facturas y PDF.</li>
+<li>Herramientas VERI*FACTU.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section related-section">
+    <div class="container narrow-page">
+      <h2>También puede interesarte</h2>
+      <div class="related-links">
+        <a href="/listofactura/programa-facturacion/">Programa de facturación</a>
+        <a href="/listofactura/verifactu/">VERI*FACTU</a>
+        <a href="/listofactura/precios/">Precios</a>
+        <a href="/listofactura/descargar/">Descargar</a>
+      </div>
+    </div>
+  </section>
+</main>
+</BaseLayout>
