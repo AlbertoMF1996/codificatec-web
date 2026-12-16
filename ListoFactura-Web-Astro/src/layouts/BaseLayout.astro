@@ -2,9 +2,11 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyDownload from '../components/StickyDownload.astro';
-import { SITE } from '../config/site';
-interface Props { title: string; description: string; canonical: string; emphasized?: boolean; home?: boolean; noindex?: boolean }
-const { title, description, canonical, emphasized = true, home = false, noindex = false } = Astro.props;
+import { SITE, isIndexablePath } from '../config/site';
+interface Props { title: string; description: string; canonical: string; emphasized?: boolean; home?: boolean; socialTitle?: string; socialDescription?: string; socialImage?: string }
+const { title, description, canonical, emphasized = true, home = false, socialTitle = title, socialDescription = description, socialImage = `${SITE.url}/assets/img/logo-codificatec.png` } = Astro.props;
+const canonicalUrl = new URL(canonical, SITE.url).href;
+const currentPath = new URL(canonicalUrl).pathname;
 ---
 <!doctype html>
 <html lang="es">
@@ -13,8 +15,19 @@ const { title, description, canonical, emphasized = true, home = false, noindex 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  {noindex && <meta name="robots" content="noindex, follow" />}
-  <link rel="canonical" href={new URL(canonical, SITE.url).href} />
+  <meta name="robots" content={isIndexablePath(currentPath) ? 'index, follow' : 'noindex, follow'} />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:title" content={socialTitle} />
+  <meta property="og:description" content={socialDescription} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:image" content={socialImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={socialTitle} />
+  <meta name="twitter:description" content={socialDescription} />
+  <meta name="twitter:image" content={socialImage} />
   <slot name="head" />
   <link rel="preload" href="/assets/css/styles.css" as="style" />
   <link rel="stylesheet" href="/assets/css/styles.css" />

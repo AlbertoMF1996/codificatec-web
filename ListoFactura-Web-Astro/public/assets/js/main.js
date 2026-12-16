@@ -109,21 +109,14 @@ document.querySelectorAll('[data-vf-carousel]').forEach((carousel) => {
   });
 
 
-  let isPaused = false;
-  let lastFrameTime = null;
-
-  /*
-   * Velocidad del movimiento automático.
-   *
-   * Puedes cambiar este valor:
-   *
-   * 40  = lento
-   * 52  = velocidad actual
-   * 60  = algo más rápido
-   * 70  = rápido
-   */
-  const pixelsPerSecond = 52;
-
+  const autoScrollSpeed = 50;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let isHovered = false;
+  let isFocused = false;
+  let isInteracting = false;
+  let animationFrame = null;
+  let previousFrameTime = null;
+  let autoScrollPosition = viewport.scrollLeft;
 
   /* =======================================================
      MEDIDAS
@@ -158,48 +151,44 @@ document.querySelectorAll('[data-vf-carousel]').forEach((carousel) => {
 
 
   /* =======================================================
-     NORMALIZACIÓN DEL BUCLE
-     ======================================================= */
-
-  const normalizePosition = () => {
-    const loopWidth = getLoopWidth();
-
-    if (loopWidth <= 0) {
-      return;
-    }
-
-    while (viewport.scrollLeft >= loopWidth) {
-      viewport.scrollLeft -= loopWidth;
-    }
-
-    while (viewport.scrollLeft < 0) {
-      viewport.scrollLeft += loopWidth;
-    }
-  };
-
-
-  /* =======================================================
      MOVIMIENTO AUTOMÁTICO
      ======================================================= */
 
-  const animate = (time) => {
-    if (lastFrameTime === null) {
-      lastFrameTime = time;
+  const stopAutoScroll = () => {
+    if (animationFrame !== null) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
     }
 
-    const delta = time - lastFrameTime;
+    previousFrameTime = null;
+    autoScrollPosition = viewport.scrollLeft;
+  };
 
-    lastFrameTime = time;
+  const animateAutoScroll = (timestamp) => {
+    if (previousFrameTime !== null) {
+      const elapsed = timestamp - previousFrameTime;
+      const loopWidth = getLoopWidth();
+      autoScrollPosition += autoScrollSpeed * elapsed / 1000;
 
+      if (loopWidth > 0 && autoScrollPosition >= loopWidth) {
+        autoScrollPosition -= loopWidth;
+      }
 
-    if (!isPaused && !document.hidden) {
-      viewport.scrollLeft += pixelsPerSecond * (delta / 1000);
-
-      normalizePosition();
+      viewport.scrollLeft = autoScrollPosition;
     }
 
+    previousFrameTime = timestamp;
+    animationFrame = requestAnimationFrame(animateAutoScroll);
+  };
 
-    requestAnimationFrame(animate);
+  const scheduleAutoScroll = () => {
+    stopAutoScroll();
+
+    if (reducedMotion.matches || document.hidden || isHovered || isFocused || isInteracting) {
+      return;
+    }
+
+    animationFrame = requestAnimationFrame(animateAutoScroll);
   };
 
 
@@ -208,12 +197,14 @@ document.querySelectorAll('[data-vf-carousel]').forEach((carousel) => {
      ======================================================= */
 
   carousel.addEventListener('mouseenter', () => {
-    isPaused = true;
+    isHovered = true;
+    stopAutoScroll();
   });
 
 
   carousel.addEventListener('mouseleave', () => {
-    isPaused = false;
+    isHovered = false;
+    scheduleAutoScroll();
   });
 
 
@@ -222,12 +213,16 @@ document.querySelectorAll('[data-vf-carousel]').forEach((carousel) => {
      ======================================================= */
 
   carousel.addEventListener('focusin', () => {
-    isPaused = true;
+    isFocused = true;
+    stopAutoScroll();
   });
 
 
-  carousel.addEventListener('focusout', () => {
-    isPaused = false;
+  carousel.addEventListener('focusout', (event) => {
+    if (!carousel.contains(event.relatedTarget)) {
+      isFocused = false;
+      scheduleAutoScroll();
+    }
   });
 
 
@@ -236,18 +231,20 @@ document.querySelectorAll('[data-vf-carousel]').forEach((carousel) => {
      ======================================================= */
 
   viewport.addEventListener('pointerdown', () => {
-    isPaused = true;
+    isInteracting = true;
+    stopAutoScroll();
   });
 
 
-  viewport.addEventListener('pointerup', () => {
-    isPaused = false;
-  });
+  const endPointerInteraction = () => {
+    isInteracting = false;
+    scheduleAutoScroll();
+  };
+
+  viewport.addEventListener('pointerup', endPointerInteraction);
 
 
-  viewport.addEventListener('pointercancel', () => {
-    isPaused = false;
-  });
+  viewport.addEventListener('pointercancel', endPointerInteraction);
 
 
   /* =======================================================
@@ -292,15 +289,13 @@ document.querySelectorAll('[data-vf-carousel]').forEach((carousel) => {
     });
   };
 
-
   /* =======================================================
      BOTÓN DERECHA
      ======================================================= */
 
   nextButton?.addEventListener('click', () => {
-    isPaused = true;
-
     moveCarousel(1);
+    scheduleAutoScroll();
   });
 
 
@@ -309,9 +304,8 @@ document.querySelectorAll('[data-vf-carousel]').forEach((carousel) => {
      ======================================================= */
 
   prevButton?.addEventListener('click', () => {
-    isPaused = true;
-
     moveCarousel(-1);
+    scheduleAutoScroll();
   });
 
 
@@ -347,46 +341,14 @@ document.querySelectorAll('[data-vf-carousel]').forEach((carousel) => {
 
 
   /* =======================================================
-     REANUDAR DESPUÉS DE USAR LAS FLECHAS
+     ACCESIBILIDAD: REDUCIR MOVIMIENTOÉS DE USAR LAS FLECHAS
      ======================================================= */
-
-  let resumeTimeout = null;
-
-  const scheduleResume = () => {
-    clearTimeout(resumeTimeout);
-
-    resumeTimeout = setTimeout(() => {
-      /*
-       * Solo reanudamos si el ratón ya no está
-       * encima del carrusel.
-       */
-      if (!carousel.matches(':hover')) {
-        isPaused = false;
-      }
-    }, 900);
-  };
-
-
-  nextButton?.addEventListener('click', () => {
-    scheduleResume();
-  });
-
-
-  prevButton?.addEventListener('click', () => {
-    scheduleResume();
-  });
-
 
   /* =======================================================
      ACCESIBILIDAD: REDUCIR MOVIMIENTO
      ======================================================= */
 
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  );
-
-
-  if (!reducedMotion.matches) {
-    requestAnimationFrame(animate);
-  }
+  reducedMotion.addEventListener?.('change', scheduleAutoScroll);
+  document.addEventListener('visibilitychange', scheduleAutoScroll);
+  scheduleAutoScroll();
 });
