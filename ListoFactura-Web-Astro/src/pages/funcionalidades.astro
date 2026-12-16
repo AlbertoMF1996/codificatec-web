@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+<BaseLayout title={"Funcionalidades de ListoFactura | Facturación, clientes y VERI*FACTU"} description={"Consulta las principales funciones de ListoFactura: facturas, clientes, empresas, PDF, importación, numeraciones, tarifas y VERI*FACTU."} canonical={"https://codificatec.es/funcionalidades/"} emphasized={false}>
+  <Fragment slot="head">
+<meta name="author" content="Codificatec">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:title" content="Funcionalidades de ListoFactura | Facturación, clientes y VERI*FACTU">
+  <meta property="og:description" content="Consulta las principales funciones de ListoFactura: facturas, clientes, empresas, PDF, importación, numeraciones, tarifas y VERI*FACTU.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codificatec.es/funcionalidades/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="ListoFactura">
+  <meta property="og:image" content="https://codificatec.es/assets/img/logo-codificatec.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Funcionalidades de ListoFactura | Facturación, clientes y VERI*FACTU">
+  <meta name="twitter:description" content="Consulta las principales funciones de ListoFactura: facturas, clientes, empresas, PDF, importación, numeraciones, tarifas y VERI*FACTU.">
+  <meta name="twitter:image" content="https://codificatec.es/assets/img/logo-codificatec.png">
+  </Fragment>
+<main>
+  <section class="page-hero section">
+    <div class="container narrow-page">
+      <span class="eyebrow">Funcionalidades</span>
+      <h1>Lo que necesitas para facturar. Sin rellenar la pantalla de cosas.</h1>
+      <p class="hero-text">ListoFactura concentra las funciones habituales de facturación y organización en una aplicación de escritorio.</p>
+    </div>
+  </section>
+  <section class="section compact-section">
+    <div class="container">
+      <div class="feature-index">
+        <article><span>01</span><h2>Facturas</h2><p>Creación, gestión y generación de documentos PDF.</p></article>
+        <article><span>02</span><h2>Clientes y empresas</h2><p>Organiza los datos necesarios para trabajar y facturar.</p></article>
+        <article><span>03</span><h2>VERI*FACTU</h2><p>Registros, trazabilidad y herramientas relacionadas con AEAT.</p></article>
+        <article><span>04</span><h2>Importación</h2><p>Importa información existente para evitar empezar desde cero.</p></article>
+        <article><span>05</span><h2>Numeraciones</h2><p>Configura y utiliza tus series y numeraciones de factura.</p></article>
+        <article><span>06</span><h2>Tarifas y organización</h2><p>Gestiona tarifas, categorías y datos auxiliares.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section download-strip">
+    <div class="container download-strip-inner">
+      <div><span class="eyebrow">ListoFactura</span><h2>Pruébala directamente.</h2></div>
+      <a class="btn btn-primary" href={SITE.downloadUrl} download>Descargar gratis</a>
+    </div>
+  </section>
+</main>
+</BaseLayout>

@@ -1,16 +1,724 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import HomeFAQ from '../components/HomeFAQ.astro';
 ---
+<BaseLayout title={"ListoFactura | Programa de facturación gratis y VERI*FACTU"} description={"ListoFactura es un programa de facturación gratis, sencillo y privado. Crea facturas, gestiona clientes y trabaja con tus datos únicamente en local, con funcionalidades VERI*FACTU."} canonical={"https://codificatec.es/"} emphasized={true} home>
+  <Fragment slot="head">
+<meta name="author" content="Codificatec">
+  <meta name="robots" content="index, follow">
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  
+
+  <meta property="og:title" content="ListoFactura | Facturación sencilla, privada y gratis">
+
+  <meta property="og:description"
+    content="Programa de facturación gratis para trabajar de forma sencilla, con tus datos únicamente en local y funcionalidades VERI*FACTU.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codificatec.es/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="ListoFactura">
+
+  <meta property="og:image" content="https://codificatec.es/assets/img/logo-codificatec.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="twitter:title" content="ListoFactura | Facturación sencilla, privada y gratis">
+
+  <meta name="twitter:description"
+    content="Programa de facturación gratis, sencillo, privado y preparado para VERI*FACTU.">
+
+  <meta name="twitter:image" content="https://codificatec.es/assets/img/logo-codificatec.png">
+
+  
+
+  <link rel="preload" href="/assets/img/screenshots/facturas.webp" as="image">
+
+  
+
+  
+
+  <script is:inline type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ListoFactura",
+    "url": "https://codificatec.es/",
+    "description": "Programa de facturación gratuito, sencillo y privado con almacenamiento local y funcionalidades orientadas a VERI*FACTU.",
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Programa de facturación",
+    "operatingSystem": "Windows",
+    "downloadUrl": "https://github.com/AlbertoMF1996/FacturasApp_releases/releases/latest/download/FacturaApp-win-Setup.exe",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Codificatec",
+      "url": "https://codificatec.es/"
+    }
+  }
+  </script>
+  </Fragment>
+<main class="lf2-home">
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+    <section class="lf2-hero">
+
+      <div class="container">
+
+        <div class="lf2-hero-surface">
+
+          <div class="lf2-hero-top">
+
+            <div class="lf2-hero-copy">
+
+              <p class="lf2-kicker">
+                Programa de facturación gratis para Windows
+              </p>
+
+              <h1>
+                Haz el trabajo.<br>
+                <strong>ListoFactura.</strong>
+              </h1>
+
+              <p class="lf2-hero-text">
+                Facturación sencilla para autónomos, profesionales y pequeñas
+                empresas. Crea facturas, organiza clientes y mantén tus datos
+                únicamente en tu propio equipo.
+              </p>
+
+
+              <div class="lf2-hero-actions">
+
+                <a id="mainDownloadButton" class="btn btn-primary"
+                  href={SITE.downloadUrl}
+                  download>
+                  Descargar gratis
+                </a>
+
+                <a class="lf2-text-link" href="/programa-facturacion/">
+                  Ver cómo funciona →
+                </a>
+
+              </div>
+
+            </div>
+
+
+            <div class="lf2-hero-summary">
+
+              <div>
+                <span>Precio</span>
+                <strong>0 €</strong>
+                <small>Sin cuota mensual</small>
+              </div>
+
+              <div>
+                <span>Datos</span>
+                <strong>En local</strong>
+                <small>Únicamente en tu equipo</small>
+              </div>
+
+              <div>
+                <span>Facturación</span>
+                <strong>VERI*FACTU</strong>
+                <small>Funciones integradas</small>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <figure class="lf2-product-stage">
+
+            <div class="lf2-app-frame">
+
+              <div class="lf2-app-frame-bar">
+
+                <div>
+                  <span class="lf2-app-mark"></span>
+
+                  <strong>
+                    ListoFactura
+                  </strong>
+                </div>
+
+                <span>
+                  Facturación
+                </span>
+
+              </div>
+
+              <div class="lf2-app-frame-image">
+
+                <img src="/assets/img/screenshots/facturas.webp" alt="Pantalla de gestión de facturas de ListoFactura"
+                  width="1600" height="900" loading="eager" fetchpriority="high">
+
+              </div>
+
+            </div>
+
+            <figcaption>
+              Gestión de facturas en <strong>ListoFactura</strong>.
+            </figcaption>
+
+          </figure>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         GRATIS · LOCAL · SENCILLA
+         ===================================================== -->
+
+    <section class="lf2-principles" aria-label="Ventajas principales">
+
+      <div class="container">
+
+        <div class="lf2-principles-grid">
+
+          <div>
+
+            <strong class="lf2-principle-value">
+              0 €
+            </strong>
+
+            <h2>
+              Gratis
+            </h2>
+
+            <p>
+              <strong>ListoFactura</strong> puede utilizarse sin cuotas
+              mensuales ni suscripciones.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <strong class="lf2-principle-value">
+              LOCAL
+            </strong>
+
+            <h2>
+              Tus datos son tuyos
+            </h2>
+
+            <p>
+              Empresas, clientes, facturas y configuraciones se almacenan
+              únicamente en tu propio equipo.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <strong class="lf2-principle-value">
+              SIMPLE
+            </strong>
+
+            <h2>
+              Menos tiempo aprendiendo
+            </h2>
+
+            <p>
+              Una interfaz pensada para hacer el trabajo habitual
+              sin convertir la facturación en algo complicado.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PRODUCTO
+         ===================================================== -->
+
+    <section class="lf2-product section">
+
+      <div class="container">
+
+        <div class="lf2-section-intro">
+
+          <div class="lf2-title-mark">
+            <span></span>
+
+            <h2>
+              La información que utilizas para facturar,
+              preparada para volver a usarla.
+            </h2>
+          </div>
+
+
+          <p>
+            <strong>ListoFactura</strong> gestiona tus datos de forma sencilla para hacer tus facturas en unos pocos
+            clicks.
+          </p>
+
+        </div>
+
+
+        <figure class="lf2-product-showcase">
+
+          <div class="lf2-app-frame">
+
+            <div class="lf2-app-frame-bar">
+
+              <div>
+                <span class="lf2-app-mark"></span>
+
+                <strong>
+                  ListoFactura
+                </strong>
+              </div>
+
+              <span>
+                Clientes y empresas
+              </span>
+
+            </div>
+
+
+            <div class="lf2-app-frame-image">
+
+              <img src="/assets/img/screenshots/clientes.webp" alt="Gestión de clientes y empresas en ListoFactura"
+                width="1600" height="900" loading="lazy">
+
+            </div>
+
+          </div>
+
+        </figure>
+
+
+        <div class="lf2-product-bottom">
+
+          <div class="lf2-product-copy">
+
+            <p class="lf2-small-index">
+              01 / TRABAJO DIARIO
+            </p>
+
+            <h3>
+              Todo lo habitual está cerca.
+            </h3>
+
+            <p>
+              Olvídate de pagar mensualmente por 20 módulos de los cuales utilizas 2 con suerte. Con ListoFactura
+              gestiona tus facturas y cumple con Veri*Factu de una forma sencilla.
+            </p>
+
+          </div>
+
+
+          <div class="lf2-feature-list">
+
+            <div>
+
+              <span>
+                Facturas
+              </span>
+
+              <p>
+                Crea, consulta, organiza y genera tus documentos.
+              </p>
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Clientes y empresas
+              </span>
+
+              <p>
+                Guarda los datos que utilizas habitualmente al facturar.
+              </p>
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Numeraciones y tarifas
+              </span>
+
+              <p>
+                Adapta el programa a la forma en que organizas tu actividad.
+              </p>
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Importación de datos
+              </span>
+
+              <p>
+                Empieza a trabajar rápidamente con tus datos sin perder horas copiándolos.
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         VERIFACTU
+         ===================================================== -->
+
+    <section class="lf2-verifactu">
+
+      <div class="container">
+
+        <div class="lf2-verifactu-head">
+
+          <div>
+
+            <p class="lf2-dark-index">
+              02 / VERI*FACTU
+            </p>
+
+            <h2>
+              Integrado en tu forma de facturar.
+            </h2>
+
+          </div>
+
+
+          <div class="lf2-verifactu-copy">
+
+            <p>
+              <strong>ListoFactura</strong> incorpora funcionalidades
+              específicas para trabajar con VERI*FACTU sin convertirlo
+              en una aplicación separada del resto de tu facturación.
+            </p>
+
+            <a href="/verifactu/">
+              Conocer VERI*FACTU en <strong>ListoFactura</strong> →
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <div class="lf2-verifactu-grid">
+
+          <div>
+
+            <span>
+              Registro
+            </span>
+
+            <strong>
+              Generación y trazabilidad
+            </strong>
+
+            <p>
+              Control de los registros vinculados a la facturación
+              y su encadenamiento.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              AEAT
+            </span>
+
+            <strong>
+              Envíos y respuestas
+            </strong>
+
+            <p>
+              Comunicación con la Agencia Tributaria y tratamiento
+              de las respuestas recibidas.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              Correcciones
+            </span>
+
+            <strong>
+              Subsanaciones y anulaciones
+            </strong>
+
+            <p>
+              Gestión de las situaciones en las que un registro necesita
+              ser corregido o anulado.
+            </p>
+
+          </div>
+
+
+          <div>
+
+            <span>
+              Rectificativas
+            </span>
+
+            <strong>
+              Facturación específica
+            </strong>
+
+            <p>
+              Flujo propio para crear y gestionar facturas rectificativas.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         DOCUMENTOS
+         ===================================================== -->
+
+    <section class="lf2-document section">
+
+      <div class="container">
+
+        <div class="lf2-document-heading">
+
+          <div class="lf2-title-mark">
+
+            <span></span>
+
+            <h2>
+              La factura termina en un documento que puedes utilizar.
+            </h2>
+
+          </div>
+
+
+          <p>
+            Genera tus documentos PDF desde <strong>ListoFactura</strong>
+            para enviarlos, consultarlos o mantenerlos organizados
+            en tu propio equipo.
+          </p>
+
+        </div>
+
+
+        <figure class="lf2-document-stage">
+
+          <div class="lf2-document-background">
+
+            <div class="lf2-app-frame">
+
+              <div class="lf2-app-frame-bar">
+
+                <div>
+                  <span class="lf2-app-mark"></span>
+
+                  <strong>
+                    ListoFactura
+                  </strong>
+                </div>
+
+                <span>
+                  Documento generado
+                </span>
+
+              </div>
+
+
+              <div class="lf2-app-frame-image">
+
+                <img src="/assets/img/screenshots/pdf.webp" alt="Documento PDF generado desde ListoFactura" width="1600"
+                  height="900" loading="lazy">
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <figcaption>
+            Documento generado desde <strong>ListoFactura</strong>.
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PARA QUIÉN
+         ===================================================== -->
+
+    <section class="lf2-audience">
+
+      <div class="container">
+
+        <div class="lf2-audience-heading">
+
+          <p class="lf2-small-index">
+            03 / PARA QUIÉN
+          </p>
+
+          <h2>
+            Para quien necesita facturar sin convertir
+            la facturación en otro trabajo.
+          </h2>
+
+          <p>
+            Cualquier persona puede utilizar <strong>ListoFactura</strong>,
+            gracias a su sencillez y preocuparte únicamente de tu trabajo.
+          </p>
+
+        </div>
+
+
+        <div class="lf2-audience-links">
+
+          <a href="/autonomos/">
+
+            <div>
+
+              <span>
+                Autónomos
+              </span>
+
+              <h3>
+                Facturación sencilla para trabajar por tu cuenta.
+              </h3>
+
+              <p>
+                Clientes, facturas y VERI*FACTU en una aplicación
+                gratuita y con los datos únicamente en tu equipo.
+              </p>
+
+            </div>
+
+            <strong aria-hidden="true">
+              →
+            </strong>
+
+          </a>
+
+
+          <a href="/pymes/">
+
+            <div>
+
+              <span>
+                Pequeñas empresas
+              </span>
+
+              <h3>
+                Organiza la facturación sin añadir otra plataforma complicada.
+              </h3>
+
+              <p>
+                Toda la información que necesitas para facturar en una única aplicación que en menos de 30 minutos
+                puedes estar utilizando como si lo llevaras haciendo toda la vida.
+              </p>
+
+            </div>
+
+            <strong aria-hidden="true">
+              →
+            </strong>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FAQ
+         ===================================================== -->
+
+    <HomeFAQ />
+
+
+    <!-- =====================================================
+         CTA
+         ===================================================== -->
+
+    <section class="lf2-final">
+
+      <div class="container">
+
+        <div class="lf2-final-inner">
+
+          <div>
+
+            <span>
+              GRATIS PARA WINDOWS
+            </span>
+
+            <h2>
+              Empieza a facturar con <strong>ListoFactura</strong>.
+            </h2>
+
+            <p>
+              Sin cuotas mensuales y con tus datos almacenados
+              únicamente en tu equipo.
+            </p>
+
+          </div>
+
+
+          <a id="bottomDownloadButton" class="btn btn-primary"
+            href={SITE.downloadUrl}
+            download>
+            Descargar gratis
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+</BaseLayout>

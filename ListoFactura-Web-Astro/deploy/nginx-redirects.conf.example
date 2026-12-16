@@ -1,0 +1,7 @@
+# Revisar dentro del server HTTPS existente; no sustituir el archivo completo.
+# No duplicar reglas existentes. Usar request_uri para evitar bucle de index.
+if ($request_uri = /index.html) { return 301 https://codificatec.es/; }
+location = /avisos-legales.html { return 301 https://codificatec.es/avisos-legales/; }
+location = /terminos.html { return 301 https://codificatec.es/terminos/; }
+# Mantener el location / existente si ya sirve directorios correctamente.
+# location / { try_files $uri $uri/ =404; }

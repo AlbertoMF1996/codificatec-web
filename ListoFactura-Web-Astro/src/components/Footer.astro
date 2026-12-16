@@ -1,0 +1,104 @@
+---
+interface Props { emphasized?: boolean; description?: string }
+const { emphasized = true, description = "Facturación sencilla para autónomos y pequeñas empresas." } = Astro.props;
+---
+<footer class="site-footer">
+
+    <div class="container footer-grid">
+
+      <div>
+
+        <a class="footer-brand" href="/">
+          {emphasized ? <strong>ListoFactura</strong> : "ListoFactura"}
+        </a>
+
+        <p>
+          {description}
+        </p>
+
+      </div>
+
+
+      <div>
+
+        <strong>
+          Producto
+        </strong>
+
+        <a href="/programa-facturacion/">
+          Programa de facturación
+        </a>
+
+        <a href="/verifactu/">
+          VERI*FACTU
+        </a>
+
+        <a href="/funcionalidades/">
+          Funcionalidades
+        </a>
+
+        <a href="/precios/">
+          Precios
+        </a>
+
+        <a href="/descargar/">
+          Descargar
+        </a>
+
+      </div>
+
+
+      <div>
+
+        <strong>
+          Para quién
+        </strong>
+
+        <a href="/autonomos/">
+          Autónomos
+        </a>
+
+        <a href="/pymes/">
+          Pequeñas empresas
+        </a>
+
+      </div>
+
+
+      <div>
+
+        <strong>
+          Recursos
+        </strong>
+
+        <a href="/guias/">
+          Guías
+        </a>
+
+        <a href="/#faq">
+          Preguntas frecuentes
+        </a>
+
+        <a href="/avisos-legales/">
+          Avisos legales
+        </a>
+
+        <a href="/terminos/">
+          Términos de uso
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="container footer-bottom">
+
+      <p>
+        © <span data-year></span> Codificatec ·
+        {emphasized ? <strong>ListoFactura</strong> : "ListoFactura"}
+      </p>
+
+    </div>
+
+  </footer>

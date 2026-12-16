@@ -1,0 +1,50 @@
+---
+interface Props { emphasized?: boolean }
+const { emphasized = true } = Astro.props;
+---
+<header class="site-header" data-header>
+
+    <div class="container header-inner">
+
+      <a class="brand" href="/" aria-label="Ir al inicio de ListoFactura">
+
+        <img src="/assets/img/logo-codificatec.png" alt="Codificatec" class="brand-logo" width="1498" height="138">
+
+        <span class="brand-product">
+          {emphasized ? <strong>ListoFactura</strong> : "ListoFactura"}
+        </span>
+
+      </a>
+
+
+      <nav class="main-nav" aria-label="Navegación principal">
+
+        <a href="/programa-facturacion/">
+          Producto
+        </a>
+
+        <a href="/verifactu/">
+          VERI*FACTU
+        </a>
+
+        <a href="/autonomos/">
+          Autónomos
+        </a>
+
+        <a href="/precios/">
+          Precios
+        </a>
+
+        <a href="/guias/">
+          Guías
+        </a>
+
+        <a class="nav-cta" href="/descargar/">
+          Descargar gratis
+        </a>
+
+      </nav>
+
+    </div>
+
+  </header>

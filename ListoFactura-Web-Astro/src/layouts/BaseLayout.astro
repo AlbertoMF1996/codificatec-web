@@ -1,0 +1,29 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyDownload from '../components/StickyDownload.astro';
+import { SITE } from '../config/site';
+interface Props { title: string; description: string; canonical: string; emphasized?: boolean; home?: boolean }
+const { title, description, canonical, emphasized = true, home = false } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(canonical, SITE.url).href} />
+  <slot name="head" />
+  <link rel="preload" href="/assets/css/styles.css" as="style" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="icon" href="/assets/img/logo-codificatec.png" />
+</head>
+<body>
+  <Header emphasized={emphasized} />
+  <slot />
+  <Footer emphasized={emphasized} description={home ? 'Facturación sencilla, gratuita y privada, con tus datos únicamente en local.' : undefined} />
+  {home && <StickyDownload />}
+  <script is:inline src="/assets/js/main.js" defer></script>
+</body>
+</html>
