@@ -1,38 +1,102 @@
 ---
 import CorporateLayout from '../layouts/CorporateLayout.astro';
+
+const chapters = [
+  { title: 'Construir una aplicación', text: 'Una herramienta para el trabajo que ya haces: desde una aplicación de escritorio hasta un sistema que tu equipo use en el navegador.', href: '/servicios/#desarrollo', link: 'Desarrollo a medida', flow: ['Requisitos', 'Aplicación', 'Uso diario'] },
+  { title: 'Elegir qué cambiar', text: 'Revisamos contigo las herramientas actuales, dónde se pierde tiempo y qué conviene resolver primero.', href: '/servicios/#consultoria', link: 'Consultoría informática', flow: ['Inventario', 'Diagnóstico', 'Prioridades'] },
+  { title: 'Quitar trabajo manual', text: 'Conectamos sistemas y automatizamos tareas para que los datos no tengan que pasar de una pantalla a otra a mano.', href: '/servicios/#automatizacion', link: 'Automatización de procesos', flow: ['Datos', 'Integración', 'Proceso'] },
+];
 ---
 <CorporateLayout
   title="Codificatec | Desarrollo de software y consultoría informática"
   description="Codificatec desarrolla software a medida y productos propios, y ofrece consultoría informática, automatización, digitalización e integración de sistemas."
   canonical="/"
 >
-  <section class="section corporate-hero">
+  <section class="corporate-hero">
     <div class="container corporate-hero-grid">
-      <div>
-        <span class="eyebrow">Software y consultoría informática</span>
-        <h1>Tecnología para el trabajo diario de tu empresa</h1>
-        <p class="hero-text">Desarrollamos aplicaciones, automatizamos tareas repetitivas y conectamos los sistemas que ya utilizas.</p>
+      <div class="corporate-hero-copy">
+        <p class="corporate-kicker">Desarrollo de software y consultoría</p>
+        <h1>Tu trabajo.<br /><em>Mejor conectado.</em></h1>
+        <p class="corporate-lead">Creamos el software que te falta, conectamos las herramientas que ya usas y automatizamos lo que haces una y otra vez.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/servicios/">Ver servicios</a>
-          <a class="btn btn-secondary" href="/productos/">Ver productos</a>
+          <a class="corporate-button" href="/servicios/">Explorar servicios <span aria-hidden="true">↗</span></a>
+          <a class="corporate-link" href="/productos/">Ver productos <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <aside class="corporate-card">
-        <span class="eyebrow">Producto propio</span>
-        <h2>ListoFactura</h2>
-        <p>Facturación gratuita para Windows con tus datos en local y funcionalidades VERI*FACTU.</p>
-        <a class="text-link" href="/listofactura/">Conocer ListoFactura</a>
-      </aside>
+      <div class="corporate-board" aria-hidden="true">
+        <span class="corporate-board-label corporate-board-input">ENTRADA</span>
+        <div class="corporate-trace corporate-trace-in"></div>
+        <div class="corporate-trace corporate-trace-out"></div>
+        <div class="corporate-chip"><span>&lt;/&gt;</span></div>
+        <span class="corporate-board-label corporate-board-output">SALIDA</span>
+      </div>
     </div>
   </section>
-  <section class="section compact-section">
+  <nav class="corporate-bus" aria-label="Áreas de trabajo">
     <div class="container">
-      <h2>Cómo podemos ayudarte</h2>
-      <div class="corporate-grid">
-        <article class="corporate-card"><h3>Desarrollar software</h3><p>Aplicaciones web y de escritorio adaptadas a tus procesos.</p></article>
-        <article class="corporate-card"><h3>Tomar decisiones técnicas</h3><p>Consultoría para elegir herramientas y planificar cambios en tus sistemas.</p></article>
-        <article class="corporate-card"><h3>Reducir tareas manuales</h3><p>Automatización e integraciones para evitar duplicar trabajo entre herramientas.</p></article>
+      {chapters.map(({ href, link }) => <a href={href}>{link} <span aria-hidden="true">↗</span></a>)}
+    </div>
+  </nav>
+  <section class="corporate-section corporate-story" aria-labelledby="corporate-story-title">
+    <div class="container">
+      <h2 id="corporate-story-title">¿Qué quieres mejorar?</h2>
+      <div class="corporate-story-grid" data-corporate-story data-phase="0">
+        <div>
+          {chapters.map(({ title, text, href, link }, index) => (
+            <article class="corporate-chapter" data-chapter={index}>
+              <span class="corporate-chapter-number" aria-hidden="true">0{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <a class="corporate-link" href={href}>{link} <span aria-hidden="true">↗</span></a>
+            </article>
+          ))}
+        </div>
+        <div class="corporate-diagram" aria-hidden="true">
+          <div class="corporate-scene">
+            <div class="corporate-figure corporate-figure-lead"><i></i><b></b></div>
+            <div class="corporate-figure corporate-figure-guest"><i></i><b></b></div>
+            <div class="corporate-scene-desk"></div>
+            <div class="corporate-scene-screen">&lt;/&gt;</div>
+            <div class="corporate-scene-dialog">···</div>
+            <div class="corporate-scene-automation">
+              <i class="corporate-robot-antenna"></i>
+              <i class="corporate-robot-eyes"></i>
+              <i class="corporate-robot-mouth"></i>
+            </div>
+          </div>
+          {chapters.map(({ flow }, index) => (
+            <div class="corporate-flow" data-flow={index}>
+              {flow.map((node) => <span>{node}</span>)}
+            </div>
+          ))}
+        </div>
       </div>
+    </div>
+  </section>
+  <section class="corporate-section corporate-product-section">
+    <div class="container corporate-product">
+      <div>
+        <p class="corporate-kicker">Nuestros productos</p>
+        <h2>ListoFactura</h2>
+        <p>Facturación gratuita para Windows con tus datos en local y funcionalidades VERI*FACTU.</p>
+        <a class="corporate-link" href="/listofactura/">Conocer ListoFactura <span aria-hidden="true">↗</span></a>
+      </div>
+      <img src="/assets/img/screenshots/facturas.webp" alt="Pantalla de gestión de facturas de ListoFactura" width="1600" height="900" loading="lazy" decoding="async" />
     </div>
   </section>
 </CorporateLayout>
+
+<script>
+  const story = document.querySelector<HTMLElement>('[data-corporate-story]');
+
+  if (story && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const chapter = entry.target.getAttribute('data-chapter');
+        if (entry.intersectionRatio >= 0.65 && chapter !== null) story.dataset.phase = chapter;
+      }
+    }, { threshold: 0.65 });
+
+    story.querySelectorAll('[data-chapter]').forEach((chapter) => observer.observe(chapter));
+  }
+</script>

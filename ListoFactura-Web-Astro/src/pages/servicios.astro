@@ -2,12 +2,12 @@
 import CorporateLayout from '../layouts/CorporateLayout.astro';
 
 const services = [
-  ['Desarrollo de software a medida', 'Creamos herramientas adaptadas a tus flujos de trabajo, reglas de negocio y necesidades de gestión.'],
-  ['Consultoría informática', 'Revisamos tu situación técnica y te ayudamos a priorizar mejoras, elegir herramientas y planificar cambios.'],
-  ['Aplicaciones de escritorio y web', 'Desarrollamos aplicaciones locales o accesibles desde el navegador según el entorno en el que se van a usar.'],
-  ['Automatización de procesos', 'Identificamos pasos repetitivos que se pueden automatizar, como preparar informes, importar datos o generar documentos.'],
-  ['Digitalización empresarial', 'Convertimos procesos manuales en flujos digitales para que la información pueda consultarse y mantenerse al día.'],
-  ['Integraciones entre sistemas', 'Conectamos aplicaciones y fuentes de datos mediante API o intercambio de archivos para reducir la introducción manual de información.'],
+  ['desarrollo', 'Desarrollo de software a medida', 'Creamos herramientas que respetan las reglas y los pasos de tu negocio.'],
+  ['consultoria', 'Consultoría informática', 'Revisamos qué funciona, qué falla y qué conviene cambiar primero.'],
+  ['aplicaciones', 'Aplicaciones de escritorio y web', 'Desarrollamos aplicaciones que se ejecutan en el equipo o desde el navegador, según dónde y cómo se vayan a usar.'],
+  ['automatizacion', 'Automatización de procesos', 'Quitamos trabajo manual de tareas como preparar informes, importar datos o generar documentos.'],
+  ['digitalizacion', 'Digitalización empresarial', 'Pasamos procesos en papel o dispersos entre archivos a herramientas donde la información se pueda consultar y actualizar.'],
+  ['integraciones', 'Integraciones entre sistemas', 'Conectamos aplicaciones mediante API o intercambio de archivos para evitar introducir los mismos datos varias veces.'],
 ];
 ---
 <CorporateLayout
@@ -15,16 +15,16 @@ const services = [
   description="Desarrollo a medida, consultoría informática, aplicaciones web y de escritorio, automatización, digitalización e integración de sistemas."
   canonical="/servicios/"
 >
-  <section class="page-hero section">
+  <section class="corporate-intro">
     <div class="container">
       <h1>Servicios informáticos</h1>
-      <p class="hero-text">Diseñamos soluciones en función del proceso que quieres mejorar y de las herramientas que ya utiliza tu empresa.</p>
-      <div class="corporate-grid">
-        {services.map(([title, description]) => (
-          <article class="corporate-card"><h2>{title}</h2><p>{description}</p></article>
+      <p class="corporate-lead">Partimos del proceso que quieres mejorar y de las herramientas con las que ya trabajas.</p>
+      <div class="corporate-rows corporate-service-rows">
+        {services.map(([id, title, description]) => (
+          <article id={id}><h2>{title}</h2><p>{description}</p></article>
         ))}
       </div>
-      <div class="hero-actions"><a class="btn btn-primary" href="/contacto/">Contacto comercial</a></div>
+      <div class="hero-actions"><a class="corporate-button" href="/contacto/">Contacto comercial <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 </CorporateLayout>
