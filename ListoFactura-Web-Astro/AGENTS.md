@@ -126,7 +126,8 @@ npm run build
 - Production directory: `/var/www/facturaapp/`.
 - Deployable files are generated in `dist/`.
 - Preserve static site generation.
-- Do not access the VPS or deploy automatically.
+- Do not access the VPS, deploy, or restore production automatically.
+- Never run a deployment or restoration without explicit user authorization, including `npm run deploy`, `npm run deploy:only`, and `npm run rollback`.
 - Do not modify server configuration, DNS, SSL, firewall, or databases.
 - Do not include source files, credentials, or development files in production.
 - Identify expected deployment files based on the implemented changes.

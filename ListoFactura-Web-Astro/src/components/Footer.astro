@@ -79,6 +79,10 @@ const { emphasized = true, description = "Facturación sencilla para autónomos 
           Preguntas frecuentes
         </a>
 
+        {Astro.url.pathname.startsWith('/listofactura/') && (
+          <a href="/contacto/?motivo=listofactura">Contacto sobre ListoFactura</a>
+        )}
+
         <a href="/avisos-legales/">
           Avisos legales
         </a>

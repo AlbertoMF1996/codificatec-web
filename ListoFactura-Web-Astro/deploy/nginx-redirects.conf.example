@@ -3,9 +3,15 @@
 if ($request_uri = /index.html) { return 301 https://codificatec.es/; }
 location = /avisos-legales.html { return 301 https://codificatec.es/avisos-legales/; }
 location = /terminos.html { return 301 https://codificatec.es/terminos/; }
-# Las rutas antiguas de ListoFactura se mantienen aunque falte la barra final.
-location ~ ^/(autonomos|descargar|funcionalidades|guias|precios|programa-facturacion|pymes|verifactu)(?:/index\.html|/)?$ {
-    return 301 https://codificatec.es/listofactura/$1/$is_args$args;
+# Sustituir el bloque anterior de ListoFactura dentro del server HTTPS.
+# Si el destino no existe tras una restauración, se aplica el enrutado habitual.
+location ~ ^/(?<listofactura_legacy_slug>autonomos|pymes|descargar|funcionalidades|guias|precios|programa-facturacion|verifactu)(?:/index\.html|/)?$ {
+    if (-f /var/www/facturaapp/listofactura/$listofactura_legacy_slug/index.html) {
+        expires off;
+        add_header Cache-Control "no-store" always;
+        return 301 https://codificatec.es/listofactura/$listofactura_legacy_slug/$is_args$args;
+    }
+    try_files $uri $uri/ =404;
 }
 # Mantener el location / existente si ya sirve directorios correctamente.
 # location / { try_files $uri $uri/ =404; }
