@@ -189,7 +189,7 @@ h3 {
 h1 {
   margin-top: 18px;
 
-  font-size: clamp(3rem, 7vw, 6rem);
+  font-size: clamp(2.25rem, 5.2vw, 4.5rem);
 }
 
 h2 {
@@ -1185,10 +1185,6 @@ p {
     font-size: 0.94rem;
   }
 
-  h1 {
-    font-size: 3rem;
-  }
-
   .hero-actions {
     width: 100%;
   }
@@ -1762,7 +1758,6 @@ p {
 .home-hero-copy h1 {
   margin-top: 18px;
 
-  font-size: clamp(3.4rem, 6.4vw, 6.3rem);
   line-height: 0.96;
 
   letter-spacing: -0.065em;
@@ -2476,10 +2471,6 @@ p {
     padding-bottom: 52px;
   }
 
-  .home-hero-copy h1 {
-    font-size: 3.3rem;
-  }
-
   .home-hero-product figcaption {
     font-size: 0.78rem;
   }
@@ -2576,7 +2567,6 @@ p {
 
   margin: 0;
 
-  font-size: clamp(3.9rem, 7vw, 7rem);
   line-height: 0.94;
 
   letter-spacing: -0.07em;
@@ -3366,10 +3356,6 @@ p {
     border-radius: 16px;
   }
 
-  .lf2-hero-copy h1 {
-    font-size: clamp(3.35rem, 14vw, 5rem);
-  }
-
   .lf2-product-stage {
     margin-top: 50px;
   }
@@ -4033,10 +4019,6 @@ p {
     padding-bottom: 65px;
   }
 
-  .lf-hero-main h1 {
-    font-size: clamp(3.4rem, 14vw, 5rem);
-  }
-
   .lf-main-shot figcaption,
   .lf-wide-shot figcaption {
     flex-direction: column;
@@ -4164,7 +4146,6 @@ p {
 .pricing-page-heading h1 {
   margin-top: 14px;
 
-  font-size: clamp(3.5rem, 6vw, 6rem);
   line-height: 0.98;
 
   letter-spacing: -0.065em;
@@ -4634,10 +4615,6 @@ p {
 
 
 @media (max-width: 520px) {
-
-  .pricing-page-heading h1 {
-    font-size: 3.25rem;
-  }
 
   .pricing-option-top {
     margin-bottom: 34px;

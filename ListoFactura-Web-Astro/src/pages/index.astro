@@ -41,7 +41,7 @@ const chapters = [
     <div class="container">
       <h2 id="corporate-story-title">¿Qué quieres mejorar?</h2>
       <div class="corporate-story-grid" data-corporate-story data-phase="0">
-        <div>
+        <div data-story-chapters>
           {chapters.map(({ title, text, href, link }, index) => (
             <article class="corporate-chapter" data-chapter={index}>
               <span class="corporate-chapter-number" aria-hidden="true">0{index + 1}</span>
@@ -51,24 +51,26 @@ const chapters = [
             </article>
           ))}
         </div>
-        <div class="corporate-diagram" aria-hidden="true">
-          <div class="corporate-scene">
-            <div class="corporate-figure corporate-figure-lead"><i></i><b></b></div>
-            <div class="corporate-figure corporate-figure-guest"><i></i><b></b></div>
-            <div class="corporate-scene-desk"></div>
-            <div class="corporate-scene-screen">&lt;/&gt;</div>
-            <div class="corporate-scene-dialog">···</div>
-            <div class="corporate-scene-automation">
-              <i class="corporate-robot-antenna"></i>
-              <i class="corporate-robot-eyes"></i>
-              <i class="corporate-robot-mouth"></i>
+        <div class="corporate-diagram-track" data-diagram-track aria-hidden="true">
+          <div class="corporate-diagram">
+            <div class="corporate-scene">
+              <div class="corporate-figure corporate-figure-lead"><i></i><b></b></div>
+              <div class="corporate-figure corporate-figure-guest"><i></i><b></b></div>
+              <div class="corporate-scene-desk"></div>
+              <div class="corporate-scene-screen">&lt;/&gt;</div>
+              <div class="corporate-scene-dialog">···</div>
+              <div class="corporate-scene-automation">
+                <i class="corporate-robot-antenna"></i>
+                <i class="corporate-robot-eyes"></i>
+                <i class="corporate-robot-mouth"></i>
+              </div>
             </div>
+            {chapters.map(({ flow }, index) => (
+              <div class="corporate-flow" data-flow={index}>
+                {flow.map((node) => <span>{node}</span>)}
+              </div>
+            ))}
           </div>
-          {chapters.map(({ flow }, index) => (
-            <div class="corporate-flow" data-flow={index}>
-              {flow.map((node) => <span>{node}</span>)}
-            </div>
-          ))}
         </div>
       </div>
     </div>
@@ -88,6 +90,31 @@ const chapters = [
 
 <script>
   const story = document.querySelector<HTMLElement>('[data-corporate-story]');
+  const chapterList = story?.querySelector('[data-story-chapters]');
+  const track = story?.querySelector<HTMLElement>('[data-diagram-track]');
+  const firstChapter = chapterList?.firstElementChild;
+  const lastChapter = chapterList?.lastElementChild;
+  const firstNumber = firstChapter?.querySelector('.corporate-chapter-number');
+  const lastLink = lastChapter?.querySelector('.corporate-link');
+
+  if (chapterList && track && firstChapter && lastChapter && firstNumber && lastLink) {
+    const alignTrack = () => {
+      if (!track.getClientRects().length) return;
+
+      const bounds = chapterList.getBoundingClientRect();
+      track.style.setProperty('--diagram-start', `${firstNumber.getBoundingClientRect().top - bounds.top}px`);
+      track.style.setProperty('--diagram-end', `${bounds.bottom - lastLink.getBoundingClientRect().bottom}px`);
+    };
+
+    alignTrack();
+
+    if ('ResizeObserver' in window) {
+      const resizeObserver = new ResizeObserver(alignTrack);
+      for (const element of [chapterList, firstChapter, lastChapter, ...firstChapter.children, ...lastChapter.children]) {
+        resizeObserver.observe(element);
+      }
+    }
+  }
 
   if (story && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {

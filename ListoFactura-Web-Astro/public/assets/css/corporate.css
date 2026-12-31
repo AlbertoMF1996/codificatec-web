@@ -59,10 +59,6 @@
   text-wrap: balance;
 }
 
-.corporate-main h1 {
-  font-size: clamp(2.85rem, 7.4vw, 7.1rem);
-}
-
 .corporate-main h2 {
   font-size: clamp(2rem, 4.2vw, 4.2rem);
 }
@@ -100,10 +96,6 @@
 .corporate-hero-grid {
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
-}
-
-.corporate-hero h1 {
-  font-size: clamp(2.85rem, 7.05vw, 6.4rem);
 }
 
 .corporate-hero h1 em {
@@ -351,6 +343,11 @@
 .corporate-chapter p {
   max-width: 46ch;
   margin: 12px 0 4px;
+}
+
+.corporate-diagram-track {
+  align-self: stretch;
+  margin-block: var(--diagram-start, 0px) var(--diagram-end, 0px);
 }
 
 .corporate-diagram {
@@ -704,7 +701,7 @@
     font-size: clamp(2rem, 10vw, 4rem);
   }
 
-  .corporate-diagram {
+  .corporate-diagram-track {
     display: none;
   }
 
