@@ -705,25 +705,27 @@
   }
 
   .corporate-diagram {
-    top: 0;
-    z-index: 1;
-    width: min(100%, 260px);
-    margin-bottom: 14px;
+    display: none;
+  }
+
+  .corporate-story {
+    padding-block: 32px;
+  }
+
+  .corporate-story h2 {
+    margin-bottom: 16px;
   }
 
   .corporate-story-grid {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .corporate-chapter {
-    min-height: 42vh;
+    min-height: auto;
+    padding: 14px 0;
   }
-}
 
-@media (max-width: 700px) and (max-height: 520px) {
-  .corporate-diagram {
-    position: static;
+  .corporate-chapter-number {
+    display: none;
   }
 }
