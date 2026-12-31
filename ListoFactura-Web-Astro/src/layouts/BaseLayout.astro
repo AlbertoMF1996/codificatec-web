@@ -48,7 +48,8 @@ const canonicalUrl = new URL(canonical, SITE.url);
   <slot name="head" />
   <link rel="preload" href="/assets/css/styles.css" as="style" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
-  <link rel="icon" href="/assets/img/logo-codificatec.png" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
 </head>
 <body>
   <slot name="header"><Header emphasized={emphasized} /></slot>
