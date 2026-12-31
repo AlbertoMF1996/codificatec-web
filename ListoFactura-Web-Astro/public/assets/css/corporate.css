@@ -667,10 +667,6 @@
 }
 
 @media (max-width: 900px) {
-  .corporate-header {
-    position: static;
-  }
-
   .corporate-header .header-inner {
     flex-direction: column;
     align-items: flex-start;
@@ -678,8 +674,9 @@
     padding-block: 16px;
   }
 
-  .corporate-service-rows article {
-    scroll-margin-top: 16px;
+  .corporate-header .header-inner:has(> .menu-toggle:not([hidden])) {
+    flex-direction: row;
+    align-items: center;
   }
 }
 

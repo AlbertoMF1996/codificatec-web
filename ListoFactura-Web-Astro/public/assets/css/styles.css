@@ -1125,8 +1125,22 @@ p {
 
 @media (max-width: 900px) {
 
-  .main-nav {
-    display: none;
+  .header-inner:has(> .menu-toggle) {
+    gap: 12px;
+  }
+
+  .header-inner:has(> .menu-toggle:not([hidden])) {
+    justify-content: flex-start;
+  }
+
+  .header-inner:has(> .menu-toggle) .brand,
+  .header-inner:has(> .menu-toggle) .brand-logo {
+    min-width: 0;
+  }
+
+  .header-inner:has(> .menu-toggle[hidden]),
+  .header-inner > .main-nav {
+    flex-wrap: wrap;
   }
 
   .hero-grid,

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import HeaderNavigation from '../components/HeaderNavigation.astro';
 
 interface Props {
   title: string;
@@ -21,14 +22,12 @@ const links = [
   <header slot="header" class="site-header corporate-header" data-header>
     <a class="corporate-skip" href="#contenido">Saltar al contenido</a>
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Inicio de Codificatec">
-        <img src="/assets/img/logo-codificatec.png" alt="Codificatec" class="brand-logo" width="1498" height="138" />
-      </a>
-      <nav class="corporate-nav" aria-label="Navegación corporativa">
-        {links.map(({ href, label }) => (
-          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
-        ))}
-      </nav>
+      <HeaderNavigation id="corporate-menu" title="Menú de Codificatec"
+        label="Navegación corporativa" navClass="corporate-nav" links={links} currentPath={Astro.url.pathname}>
+        <a class="brand" href="/" aria-label="Inicio de Codificatec">
+          <img src="/assets/img/logo-codificatec.png" alt="Codificatec" class="brand-logo" width="1498" height="138" />
+        </a>
+      </HeaderNavigation>
     </div>
   </header>
 

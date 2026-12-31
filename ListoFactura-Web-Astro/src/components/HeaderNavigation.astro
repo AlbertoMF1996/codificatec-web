@@ -1,0 +1,201 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  label: string;
+  navClass: string;
+  links: { href: string; label: string; className?: string }[];
+  currentPath?: string;
+}
+
+const { id, title, label, navClass, links, currentPath } = Astro.props;
+---
+
+<button class="menu-toggle" type="button" popovertarget={id} aria-label="Menú" hidden>
+  <span class="menu-icon" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </span>
+</button>
+
+<slot />
+
+<nav class:list={[navClass, 'desktop-nav']} aria-label={label}>
+  {links.map(({ href, label, className }) => (
+    <a href={href} class={className} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+  ))}
+</nav>
+
+<div class="mobile-menu" id={id} popover="auto">
+  <nav class:list={[navClass, 'mobile-nav']} aria-labelledby={`${id}-title`} tabindex="-1" autofocus>
+    <strong id={`${id}-title`}>{title}</strong>
+    {links.map(({ href, label, className }) => (
+      <a href={href} class={className} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+    ))}
+  </nav>
+</div>
+
+<script>
+  const mobileViewport = window.matchMedia('(max-width: 900px)');
+
+  document.querySelectorAll<HTMLButtonElement>('.menu-toggle').forEach((toggle) => {
+    const menu = toggle.popoverTargetElement;
+    const header = toggle.closest('[data-header]');
+    if (!(menu instanceof HTMLElement) || !header) return;
+
+    toggle.hidden = false;
+
+    const positionMenu = () => {
+      menu.style.setProperty('--menu-top', `${header.getBoundingClientRect().bottom}px`);
+    };
+
+    menu.addEventListener('beforetoggle', (event) => {
+      if (event.newState === 'open') positionMenu();
+    });
+
+    menu.addEventListener('click', (event) => {
+      if (event.target === menu || (event.target instanceof Element && event.target.closest('a'))) {
+        menu.hidePopover();
+      }
+    });
+
+    mobileViewport.addEventListener('change', (event) => {
+      if (!event.matches) menu.hidePopover();
+    });
+
+    new ResizeObserver(() => {
+      if (menu.matches(':popover-open')) positionMenu();
+    }).observe(header);
+  });
+</script>
+
+<style>
+  .menu-toggle,
+  .mobile-menu {
+    display: none;
+  }
+
+  .menu-toggle {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(23, 32, 51, 0.15);
+    border-radius: 12px;
+    background: #f7f6f2;
+    color: #172033;
+    cursor: pointer;
+  }
+
+  .menu-icon {
+    display: grid;
+    gap: 4px;
+    width: 20px;
+    margin: auto;
+  }
+
+  .menu-icon > span {
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 220ms ease, opacity 220ms ease;
+  }
+
+  .menu-toggle:has(~ .mobile-menu:popover-open) .menu-icon > :first-child {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-toggle:has(~ .mobile-menu:popover-open) .menu-icon > :nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle:has(~ .mobile-menu:popover-open) .menu-icon > :last-child {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: var(--menu-top, 76px) 0 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: transparent;
+    pointer-events: none;
+    transition: background-color 220ms ease, display 220ms allow-discrete, overlay 220ms allow-discrete;
+  }
+
+  .mobile-menu:popover-open {
+    display: flex;
+    background: rgba(23, 32, 51, 0.45);
+    pointer-events: auto;
+  }
+
+  :global(html:has(.mobile-menu:popover-open)) {
+    overflow: hidden;
+  }
+
+  .mobile-menu .mobile-nav {
+    width: min(320px, 100%);
+    padding: 20px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #f7f6f2;
+    box-shadow: 8px 0 30px rgba(17, 24, 39, 0.15);
+    transform: translateX(-100%);
+    transition: transform 220ms ease;
+  }
+
+  .mobile-menu:popover-open .mobile-nav {
+    transform: translateX(0);
+  }
+
+  @starting-style {
+    .mobile-menu:popover-open {
+      background: transparent;
+    }
+
+    .mobile-menu:popover-open .mobile-nav {
+      transform: translateX(-100%);
+    }
+  }
+
+  .mobile-nav > strong {
+    margin-bottom: 8px;
+    color: #172033;
+  }
+
+  .mobile-nav > a:not(.nav-cta) {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  @media (max-width: 900px) {
+    .menu-toggle:not([hidden]) {
+      display: grid;
+    }
+
+    .menu-toggle:not([hidden]) ~ .desktop-nav {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-menu,
+    .mobile-menu .mobile-nav,
+    .menu-icon > span {
+      transition: none;
+    }
+  }
+</style>

@@ -1,49 +1,30 @@
 ---
+import HeaderNavigation from './HeaderNavigation.astro';
+
 interface Props { emphasized?: boolean }
 const { emphasized = true } = Astro.props;
+const links = [
+  { href: '/listofactura/programa-facturacion/', label: 'Producto' },
+  { href: '/listofactura/verifactu/', label: 'VERI*FACTU' },
+  { href: '/listofactura/autonomos/', label: 'Autónomos' },
+  { href: '/listofactura/precios/', label: 'Precios' },
+  { href: '/listofactura/guias/', label: 'Guías' },
+  { href: '/listofactura/descargar/', label: 'Descargar gratis', className: 'nav-cta' },
+];
 ---
 <header class="site-header" data-header>
 
     <div class="container header-inner">
 
-      <a class="brand" href="/listofactura/" aria-label="Ir al inicio de ListoFactura">
-
-        <img src="/assets/img/logo-codificatec.png" alt="Codificatec" class="brand-logo" width="1498" height="138">
-
-        <span class="brand-product">
-          {emphasized ? <strong>ListoFactura</strong> : "ListoFactura"}
-        </span>
-
-      </a>
-
-
-      <nav class="main-nav" aria-label="Navegación principal">
-
-        <a href="/listofactura/programa-facturacion/">
-          Producto
+      <HeaderNavigation id="listofactura-navigation" title="Menú de ListoFactura"
+        label="Navegación principal" navClass="main-nav" links={links}>
+        <a class="brand" href="/listofactura/" aria-label="Ir al inicio de ListoFactura">
+          <img src="/assets/img/logo-codificatec.png" alt="Codificatec" class="brand-logo" width="1498" height="138">
+          <span class="brand-product">
+            {emphasized ? <strong>ListoFactura</strong> : "ListoFactura"}
+          </span>
         </a>
-
-        <a href="/listofactura/verifactu/">
-          VERI*FACTU
-        </a>
-
-        <a href="/listofactura/autonomos/">
-          Autónomos
-        </a>
-
-        <a href="/listofactura/precios/">
-          Precios
-        </a>
-
-        <a href="/listofactura/guias/">
-          Guías
-        </a>
-
-        <a class="nav-cta" href="/listofactura/descargar/">
-          Descargar gratis
-        </a>
-
-      </nav>
+      </HeaderNavigation>
 
     </div>
 
