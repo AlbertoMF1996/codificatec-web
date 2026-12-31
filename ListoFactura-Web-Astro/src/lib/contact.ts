@@ -1,5 +1,3 @@
-export const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT?.trim();
-
 interface ContactPayload {
   name: string;
   email: string;
@@ -10,15 +8,26 @@ interface ContactPayload {
 }
 
 export async function sendContact(payload: ContactPayload) {
-  if (!contactEndpoint) throw new Error('El envío aún no está disponible.');
+  let response: Response;
+  try {
+    response = await fetch('/api/v1/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error('No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.');
+  }
 
-  const response = await fetch(contactEndpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
+  if (response.status === 400 || response.status === 422) {
+    throw new Error('Revisa los datos del formulario e inténtalo de nuevo.');
+  }
 
-  if (!response.ok || (await response.json())?.ok !== true) {
-    throw new Error('El servidor no ha confirmado el envío.');
+  if (response.status === 429) {
+    throw new Error('Se han realizado demasiados intentos. Espera unos minutos antes de volver a enviar la consulta.');
+  }
+
+  if (response.status !== 200 || (await response.json().catch(() => null))?.ok !== true) {
+    throw new Error('El servidor no ha confirmado el envío. Inténtalo de nuevo más tarde.');
   }
 }

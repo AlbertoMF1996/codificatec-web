@@ -22,7 +22,6 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
       <p class="corporate-lead">Cuéntanos qué necesitas y selecciona el motivo de tu consulta.</p>
       <form class="contact-form" id="contact-form" method="post" novalidate>
         <p>Todos los campos son obligatorios.</p>
-        <p id="contact-unavailable" hidden>El formulario todavía no admite envíos.</p>
         <noscript><p>El formulario necesita JavaScript para funcionar.</p></noscript>
         <div class="contact-details">
           <div class="contact-field">
@@ -88,7 +87,7 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
 </CorporateLayout>
 
 <script>
-  import { contactEndpoint, sendContact } from '../lib/contact';
+  import { sendContact } from '../lib/contact';
 
   const form = document.querySelector<HTMLFormElement>('#contact-form')!;
   const name = form.querySelector<HTMLInputElement>('#contact-name')!;
@@ -149,12 +148,6 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
       return;
     }
 
-    if (!contactEndpoint) {
-      status.textContent = 'El envío aún no está disponible.';
-      status.dataset.state = 'error';
-      return;
-    }
-
     if (website.value) {
       status.textContent = 'No se pudo enviar la consulta.';
       status.dataset.state = 'error';
@@ -174,16 +167,15 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
       });
       form.reset();
       updatePlaceholder();
-      status.textContent = 'Tu consulta se ha enviado correctamente.';
-    } catch {
-      status.textContent = 'No se pudo enviar la consulta. Inténtalo de nuevo más tarde.';
+      status.textContent = 'Tu consulta se ha enviado correctamente. Recibirás un correo de confirmación.';
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : 'No se pudo enviar la consulta. Inténtalo de nuevo más tarde.';
       status.dataset.state = 'error';
     } finally {
       button.disabled = false;
     }
   });
 
-  form.querySelector<HTMLElement>('#contact-unavailable')!.hidden = Boolean(contactEndpoint);
   button.disabled = false;
 </script>
 
