@@ -75,7 +75,6 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
         <div class="contact-actions">
           <p class="contact-note">*campos obligatorios</p>
           <button class="corporate-button" type="submit" disabled>Enviar consulta</button>
-          <p class="contact-status" role="status" aria-atomic="true"></p>
         </div>
       </form>
     </div>
@@ -97,6 +96,7 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
 </CorporateLayout>
 
 <script>
+  import Swal from 'sweetalert2';
   import { sendContact } from '../lib/contact';
 
   const form = document.querySelector<HTMLFormElement>('#contact-form')!;
@@ -108,7 +108,6 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
   const privacy = form.querySelector<HTMLInputElement>('#contact-privacy')!;
   const website = form.querySelector<HTMLInputElement>('#contact-website')!;
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-  const status = form.querySelector<HTMLElement>('.contact-status')!;
   const allowedReasons = new Set(Array.from(reason.options, (option) => option.value).filter(Boolean));
   const singleLineControls = /[\u0000-\u001f\u007f-\u009f]/;
   const messageControls = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/;
@@ -153,6 +152,27 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
     message.placeholder = reason.selectedOptions[0]?.dataset.placeholder ?? '';
   }
 
+  function showContactResult(errorMessage?: string) {
+    const illustration = errorMessage
+      ? '<path d="M4 13h20v14H4z M4 13l10 8 10-8 M29 5v8 M29 17h.01"/>'
+      : '<path d="M4 13h20v14H4z M4 13l10 8 10-8 M24 7l3 3 6-6"/>';
+
+    return Swal.fire({
+      title: errorMessage ? 'No se pudo enviar la consulta' : '¡Gracias por escribirnos!',
+      text: errorMessage ?? 'Hemos recibido tu consulta. Recibirás un correo de confirmación.',
+      iconHtml: `<svg viewBox="0 0 36 32" width="48" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${illustration}</svg>`,
+      confirmButtonText: 'Entendido',
+      customClass: {
+        popup: 'contact-result',
+        icon: 'contact-result-icon',
+        confirmButton: 'contact-result-confirm',
+      },
+      animation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      returnFocus: false,
+      didClose: () => button.focus({ preventScroll: true }),
+    });
+  }
+
   if (new URLSearchParams(location.search).get('motivo') === 'listofactura') {
     reason.value = 'listofactura';
   }
@@ -167,24 +187,21 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (button.disabled) return;
-    status.textContent = '';
-    delete status.dataset.state;
-
     const invalid = fields.filter(showFieldError);
     if (invalid.length) {
-      status.textContent = 'Revisa los campos indicados.';
       invalid[0].field.focus();
       return;
     }
 
     if (website.value) {
-      status.textContent = 'No se pudo enviar la consulta.';
-      status.dataset.state = 'error';
+      await showContactResult('Inténtalo de nuevo más tarde.');
       return;
     }
 
     button.disabled = true;
-    status.textContent = 'Enviando consulta…';
+    const buttonLabel = button.textContent;
+    button.textContent = 'Enviando consulta…';
+    let errorMessage: string | undefined;
     try {
       await sendContact({
         name: name.value.trim(),
@@ -197,19 +214,38 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
       });
       form.reset();
       updatePlaceholder();
-      status.textContent = 'Tu consulta se ha enviado correctamente. Recibirás un correo de confirmación.';
     } catch (error) {
-      status.textContent = error instanceof Error ? error.message : 'No se pudo enviar la consulta. Inténtalo de nuevo más tarde.';
-      status.dataset.state = 'error';
+      errorMessage = error instanceof Error && error.message ? error.message : 'Inténtalo de nuevo más tarde.';
     } finally {
+      button.textContent = buttonLabel;
       button.disabled = false;
     }
+    await showContactResult(errorMessage);
   });
 
   button.disabled = false;
 </script>
 
 <style>
+  :global(.swal2-popup.contact-result) {
+    --contact-result-orange: #9e3814;
+    border-block-start: 0.35rem solid #ff9a64;
+    border-radius: 1rem;
+    color: #171d29;
+  }
+
+  :global(.swal2-icon.contact-result-icon) {
+    border: 0;
+    background: #fff0e7;
+    color: var(--contact-result-orange);
+  }
+
+  :global(.swal2-confirm.contact-result-confirm) {
+    --swal2-confirm-button-background-color: var(--contact-result-orange);
+    --swal2-confirm-button-border-radius: 0.65rem;
+    --swal2-action-button-focus-box-shadow: 0 0 0 3px #ff9a64;
+  }
+
   .corporate-intro.contact-intro {
     padding-block-start: clamp(36px, 5.5vw, 72px);
   }
@@ -395,23 +431,11 @@ const messagePlaceholder = 'Cuéntanos en qué podemos ayudarte.';
     outline-offset: 3px;
   }
 
-  .contact-error,
-  .contact-status {
+  .contact-error {
     overflow-wrap: anywhere;
     font-size: 0.875rem;
     line-height: 1.35;
-  }
-
-  .contact-error {
     min-block-size: 1lh;
-  }
-
-  .contact-status {
-    min-block-size: 2lh;
-  }
-
-  .contact-error,
-  .contact-status[data-state='error'] {
     color: var(--contact-error);
     font-weight: 600;
   }
