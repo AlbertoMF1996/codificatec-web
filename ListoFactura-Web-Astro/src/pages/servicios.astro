@@ -2,13 +2,13 @@
 import CorporateLayout from '../layouts/CorporateLayout.astro';
 
 const services = [
-  ['desarrollo', 'Desarrollo de software a medida', 'Creamos herramientas que respetan las reglas y los pasos de tu negocio.'],
-  ['consultoria', 'Consultoría informática', 'Revisamos qué funciona, qué falla y qué conviene cambiar primero.'],
-  ['aplicaciones', 'Aplicaciones de escritorio y web', 'Desarrollamos aplicaciones que se ejecutan en el equipo o desde el navegador, según dónde y cómo se vayan a usar.'],
-  ['automatizacion', 'Automatización de procesos', 'Quitamos trabajo manual de tareas como preparar informes, importar datos o generar documentos.'],
-  ['digitalizacion', 'Digitalización empresarial', 'Pasamos procesos en papel o dispersos entre archivos a herramientas donde la información se pueda consultar y actualizar.'],
-  ['integraciones', 'Integraciones entre sistemas', 'Conectamos aplicaciones mediante API o intercambio de archivos para evitar introducir los mismos datos varias veces.'],
-];
+  ['desarrollo', '</>', 'Desarrollo de software a medida', 'Necesito una herramienta adaptada a mi negocio.', 'Una aplicación recoge las solicitudes de compra y las envía a la persona que debe aprobarlas.', ['Solicitud de compra', 'Revisión', 'Compra autorizada']],
+  ['consultoria', '◎', 'Consultoría informática', 'Quiero saber qué conviene cambiar primero.', 'Revisamos cómo gestionas los pedidos, detectamos dónde se acumulan retrasos y definimos por dónde empezar.', ['Proceso actual', 'Diagnóstico', 'Plan de mejora']],
+  ['aplicaciones', '▣', 'Aplicaciones de escritorio y web', 'Necesito trabajar desde el equipo o el navegador.', 'El equipo de mantenimiento registra incidencias en una aplicación y consulta desde el navegador quién está atendiendo cada una.', ['Aviso registrado', 'Tarea asignada', 'Estado visible']],
+  ['automatizacion', '↻', 'Automatización de procesos', 'Quiero quitarme tareas repetitivas.', 'Cada lunes se recopilan las ventas de la semana anterior y se envía el informe al equipo.', ['Datos de ventas', 'Informe generado', 'Envío al equipo']],
+  ['digitalizacion', '▤', 'Digitalización empresarial', 'Quiero dejar atrás el papel y los archivos dispersos.', 'Los partes en papel pasan a un formulario digital. El equipo puede consultar y actualizar cada parte desde el mismo sitio.', ['Parte en papel', 'Formulario digital', 'Historial consultable']],
+  ['integraciones', '⇄', 'Integraciones entre sistemas', 'Quiero dejar de copiar datos entre aplicaciones.', 'Al recibir un pedido en la tienda, los datos pasan al programa de facturación y se prepara un borrador de factura.', ['Pedido recibido', 'Datos sincronizados', 'Factura preparada']],
+] as const;
 ---
 <CorporateLayout
   title="Servicios informáticos | Codificatec"
@@ -19,12 +19,46 @@ const services = [
     <div class="container">
       <h1>Servicios informáticos</h1>
       <p class="corporate-lead">Partimos del proceso que quieres mejorar y de las herramientas con las que ya trabajas.</p>
-      <div class="corporate-rows corporate-service-rows">
-        {services.map(([id, title, description]) => (
-          <article id={id}><h2>{title}</h2><p>{description}</p></article>
-        ))}
-      </div>
+      <section class="corporate-services" aria-labelledby="corporate-services-title">
+        <h2 id="corporate-services-title">¿Qué quieres mejorar?</h2>
+        <div class="corporate-service-grid">
+          {services.map(([id, icon, title, need, example, steps], index) => (
+            <details id={id} name="corporate-service" open={index === 0}>
+              <summary>
+                <span class="corporate-service-icon" aria-hidden="true">{icon}</span>
+                <span><strong>{title}</strong><span>{need}</span></span>
+              </summary>
+              <div class="corporate-service-panel">
+                <h3>{title}</h3>
+                <p>{example}</p>
+                <ol class="corporate-service-flow" aria-label="Pasos del ejemplo" role="list">
+                  {steps.map((step) => <li>{step}</li>)}
+                </ol>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
       <div class="hero-actions"><a class="corporate-button" href="/contacto/">Contacto comercial <span aria-hidden="true">↗</span></a></div>
     </div>
   </section>
 </CorporateLayout>
+
+<script>
+  document.querySelector('.corporate-service-grid')?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('details[open] > summary')) {
+      event.preventDefault();
+    }
+  });
+
+  function openLinkedService() {
+    const service = document.getElementById(location.hash.slice(1));
+    if (service instanceof HTMLDetailsElement && service.name === 'corporate-service') {
+      service.open = true;
+      service.scrollIntoView();
+    }
+  }
+
+  openLinkedService();
+  window.addEventListener('hashchange', openLinkedService);
+</script>

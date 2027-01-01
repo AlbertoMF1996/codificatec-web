@@ -3,6 +3,7 @@ import HeaderNavigation from './HeaderNavigation.astro';
 
 interface Props { emphasized?: boolean }
 const { emphasized = true } = Astro.props;
+const isListoFacturaHome = Astro.url.pathname === '/listofactura/';
 const links = [
   { href: '/listofactura/programa-facturacion/', label: 'Producto' },
   { href: '/listofactura/verifactu/', label: 'VERI*FACTU' },
@@ -18,7 +19,8 @@ const links = [
 
       <HeaderNavigation id="listofactura-navigation" title="Menú de ListoFactura"
         label="Navegación principal" navClass="main-nav" links={links}>
-        <a class="brand" href="/listofactura/" aria-label="Ir al inicio de ListoFactura">
+        <a class="brand" href={isListoFacturaHome ? '/' : '/listofactura/'}
+          aria-label={isListoFacturaHome ? 'Ir al inicio de Codificatec' : 'Ir al inicio de ListoFactura'}>
           <img src="/assets/img/logo-codificatec.png" alt="Codificatec" class="brand-logo" width="1498" height="138">
           <span class="brand-product">
             {emphasized ? <strong>ListoFactura</strong> : "ListoFactura"}

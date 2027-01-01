@@ -576,29 +576,122 @@
   border-bottom: 1px solid var(--line);
 }
 
-.corporate-service-rows h2 {
-  font-size: clamp(1.28rem, 2.45vw, 2.1rem);
-  letter-spacing: -.035em;
+.corporate-services {
+  margin-top: clamp(32px, 5vw, 64px);
 }
 
-.corporate-service-rows {
-  margin-top: clamp(36px, 7vw, 82px);
-}
-
-.corporate-service-rows article {
+.corporate-service-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  gap: 12px 48px;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.corporate-service-grid details {
   scroll-margin-top: 104px;
 }
 
-.corporate-service-rows p {
-  margin: 0;
-  max-width: 64ch;
+.corporate-service-grid summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
 }
 
-.corporate-service-rows article:target h2 {
+.corporate-service-grid summary::-webkit-details-marker { display: none; }
+.corporate-service-grid summary::after { content: '+' / ''; }
+.corporate-service-grid details[open] summary::after { content: '✓' / ''; }
+
+.corporate-service-grid summary:hover,
+.corporate-service-grid details[open] summary {
+  border-color: var(--accent);
+  background: #fff2e9;
+}
+
+.corporate-service-grid summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.corporate-service-grid summary strong,
+.corporate-service-grid summary strong + span { display: block; }
+
+.corporate-service-grid summary strong + span {
+  margin-top: 4px;
+  font-size: .9rem;
+}
+
+.corporate-service-icon {
+  min-width: 1.8rem;
   color: var(--accent);
+  font: 700 1rem/1.5 var(--mono);
+  text-align: center;
+}
+
+.corporate-service-panel {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 36px);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.corporate-service-panel h3,
+.corporate-service-panel p { margin: 0; }
+.corporate-service-panel h3 { color: var(--signal); }
+
+.corporate-service-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font: 600 .8rem/1.4 var(--mono);
+}
+
+.corporate-service-flow::before {
+  content: '';
+  position: absolute;
+  inset: 4px calc(100% / 6) auto;
+  border-top: 1px solid var(--signal);
+}
+
+.corporate-service-flow li {
+  position: relative;
+  padding: 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.corporate-service-flow li::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 0 auto 10px;
+  border: 1px solid var(--signal);
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+@media (min-width: 58rem) {
+  .corporate-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-right: calc(44% + 12px);
+  }
+
+  .corporate-service-grid summary { height: 100%; }
+
+  .corporate-service-panel {
+    position: absolute;
+    inset: 0 0 0 56%;
+  }
 }
 
 .corporate-product {
@@ -622,6 +715,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .corporate-service-flow::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fff3d4;
+    box-shadow: 0 0 6px 2px var(--signal);
+    transform: translateX(-50%);
+    animation: corporate-service-pulse 3s linear infinite;
+  }
+
   .corporate-scene > * {
     transition: transform 620ms cubic-bezier(.22, .72, .24, 1), opacity 360ms ease;
   }
@@ -675,6 +781,12 @@
   }
 }
 
+@keyframes corporate-service-pulse {
+  0% { left: calc(100% / 6); opacity: 1; }
+  45% { left: calc(500% / 6); opacity: 1; }
+  50%, 100% { left: calc(500% / 6); opacity: 0; }
+}
+
 @keyframes corporate-pulse-in {
   0% { top: -1px; left: 1px; opacity: 1; }
   18% { top: -1px; left: calc(100% + 1px); }
@@ -725,8 +837,7 @@
 @media (max-width: 700px) {
   .corporate-hero-grid,
   .corporate-product,
-  .corporate-editorial,
-  .corporate-service-rows article {
+  .corporate-editorial {
     grid-template-columns: 1fr;
   }
 
