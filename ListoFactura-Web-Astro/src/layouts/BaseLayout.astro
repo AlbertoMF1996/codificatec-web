@@ -46,6 +46,9 @@ const canonicalUrl = new URL(canonical, SITE.url);
   <meta name="twitter:description" content={twitterDescription} />
   <meta name="twitter:image" content={socialImage} />
   <slot name="head" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400..900;1,400..900&amp;family=Saira:wght@400..900&amp;display=swap" />
   <link rel="preload" href="/assets/css/styles.css" as="style" />
   <link rel="stylesheet" href="/assets/css/styles.css" />
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />

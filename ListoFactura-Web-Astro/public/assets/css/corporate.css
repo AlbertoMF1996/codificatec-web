@@ -4,7 +4,6 @@
   --signal: #ff9a64;
   --accent: #9e3814;
   --line: #c9c6bd;
-  --mono: ui-monospace, Consolas, monospace;
   color: var(--ink);
   overflow: clip;
   scroll-margin-top: 85px;
@@ -106,7 +105,7 @@
 .corporate-kicker {
   margin: 0 0 16px;
   color: var(--link-color, var(--accent));
-  font: 650 .82rem/1.5 var(--mono);
+  font: 650 .82rem/1.5 var(--font-body);
   text-transform: uppercase;
   letter-spacing: .065em;
 }
@@ -188,7 +187,7 @@
 .corporate-board-label {
   position: absolute;
   color: var(--signal);
-  font: 650 .8rem/1 var(--mono);
+  font: 650 .8rem/1 var(--font-body);
   letter-spacing: .12em;
 }
 
@@ -219,7 +218,7 @@
 }
 
 .corporate-chip span {
-  font: 700 clamp(1.7rem, 5.2vw, 5rem)/1 var(--mono);
+  font: 700 clamp(1.7rem, 5.2vw, 5rem)/1 var(--font-body);
 }
 
 .corporate-trace {
@@ -296,7 +295,7 @@
   align-items: center;
   gap: .55rem;
   min-height: 48px;
-  font: 700 clamp(.76rem, 1.3vw, 1rem)/1.4 var(--mono);
+  font: 700 clamp(.76rem, 1.3vw, 1rem)/1.4 var(--font-body);
   text-underline-offset: .3em;
 }
 
@@ -331,7 +330,7 @@
 
 .corporate-chapter-number {
   color: var(--accent);
-  font: 700 clamp(2.2rem, 5vw, 4.4rem)/1 var(--mono);
+  font: 700 clamp(2.2rem, 5vw, 4.4rem)/1 var(--font-body);
   letter-spacing: -.08em;
   margin-bottom: 12px;
 }
@@ -373,7 +372,7 @@
 }
 
 .corporate-flow span {
-  font: 650 clamp(.65rem, 1.15vw, .88rem)/1.3 var(--mono);
+  font: 650 clamp(.65rem, 1.15vw, .88rem)/1.3 var(--font-body);
 }
 
 .corporate-flow span:not(:last-child)::after {
@@ -451,7 +450,7 @@
   inset: auto 17% 13% auto;
   width: 32%;
   height: 36%;
-  font: 700 clamp(.85rem, 2vw, 1.5rem)/1 var(--mono);
+  font: 700 clamp(.85rem, 2vw, 1.5rem)/1 var(--font-body);
 }
 
 .corporate-scene-dialog {
@@ -620,6 +619,8 @@
 .corporate-service-grid summary strong,
 .corporate-service-grid summary strong + span { display: block; }
 
+.corporate-service-grid summary strong { font-family: var(--font-heading); }
+
 .corporate-service-grid summary strong + span {
   margin-top: 4px;
   font-size: .9rem;
@@ -628,7 +629,7 @@
 .corporate-service-icon {
   min-width: 1.8rem;
   color: var(--accent);
-  font: 700 1rem/1.5 var(--mono);
+  font: 700 1rem/1.5 var(--font-body);
   text-align: center;
 }
 
@@ -653,7 +654,7 @@
   padding: 0;
   list-style: none;
   text-align: center;
-  font: 600 .8rem/1.4 var(--mono);
+  font: 600 .8rem/1.4 var(--font-body);
 }
 
 .corporate-service-flow::before {
